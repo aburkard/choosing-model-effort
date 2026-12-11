@@ -1,32 +1,35 @@
 ---
 name: choosing-model-effort
-description: Pick the model and effort level across Claude (Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5), Gemini (4 Neon, 4 Hydrogen, 4 Carbon, 3.6 Flash, 3.5 Flash-Lite), and OpenAI (GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra, GPT-6 Luna). Use before opening a sub-session, spawning a subagent, delegating work, or writing a subagent's model/effort frontmatter; when a session stalls and needs escalation; or when balancing quality, latency, API cost, and subscription limits.
+description: Choose a model and reasoning effort across Claude, Gemini, and OpenAI including GPT-6.3 Astra. Use when selecting models, before opening a sub-session or delegating work, when configuring subagent frontmatter, escalating stalled sessions, or balancing quality, speed, API cost, and subscription limits.
 ---
 
 # Choosing a model and effort level
 
-Last reviewed 2026-12-01 (covering Fable 5.2, Opus/Sonnet/Haiku 5.5, Gemini 4 Neon/Hydrogen/Carbon/Argon, and GPT-6.2 Astra/Sol, GPT-6.1 Terra, GPT-6 Luna). If a newer flagship model has shipped since, say so and re-check `evidence.md` against current sources before relying on these picks.
+GPT-6.3 Astra reviewed 2026-12-11. Other recommendations carry forward the 2026-12-01 review. Recheck current sources when models or prices change.
 
-Benchmarks, costs, sources, and open questions live in `evidence.md` next to this file. Read it when a choice is close, when the user asks why, or when updating this skill.
+Benchmarks, costs, sources, and open questions live in [evidence.md](evidence.md) next to this file. Read it when a choice is close, when the user asks why, or when updating this skill.
 
 ## Cross-provider pick table
 
-Pick inside the provider the user is currently paying for or prefers; switch providers only when the user asks or a model family has a clear edge (e.g. long context, visual polish, science, or saving subscription limits).
+Prefer the user's provider and respect explicit model choices. Switch when asked or when a specific advantage justifies it. **Astra means GPT-6.3 Astra** (`gpt-6.3-astra`). Sol means GPT-6.2 Sol. Use Sol for routine, cost-sensitive work and Astra for harder problems or tasks that need audio and video. If a model, effort or tool is unavailable, name the fallback.
 
-| Task | Best overall | Best value / everyday | Avoid |
+| Task | Quality pick | Value / everyday | Watch for |
 |---|---|---|---|
-| Architecture, ambiguous design, hard multi-file refactor | Fable 5.2 `high`, Neon `high`–`xhigh`, or Astra `high`–`xhigh` | Opus 5.5 `high` or Neon `high` | Luna, Haiku, 3.8 Flash, Carbon (slow/costly) |
-| Long unattended repo build / finishing picky edge cases | Opus 5.5 `high`–`xhigh` or Fable 5.2 `high` | Neon `high` (with explicit verify brief) or Sol `high` | Astra `max` (slow TTFT), Sol `low` |
-| Root-cause debugging from thin evidence | Fable 5.2 `high`, Opus 5.5 `high`, or Astra `high`–`xhigh` | Neon `high` (escalate to `xhigh` or Carbon `high` if stuck) | Flash-Lite, Luna |
-| Bounded bug fix or feature with clear spec/repro | Opus 5.5 `medium` or Neon `medium`–`high` | Sol `medium` or Hydrogen `high` | Fable `high`+, Astra `high`+ |
-| Science, math, kernel/perf optimization, novel puzzles | Astra `xhigh`, Fable 5.2 `high`, or Neon `xhigh` | Neon `high` | Terra, Sonnet |
-| Huge context (250K–1M tokens), cross-doc / repo synthesis | Neon `high` (95% GraphWalks) or Carbon `high` | Hydrogen `high` | Astra / Terra (2× price cliff >272K) |
-| Visual / 3D / Blender / UI polish with reference | Fable 5.2 `high` (or `xhigh` showpiece) | Opus 5.5 `high`–`xhigh` (or Neon `high` for non-3D docs/slides) | Astra for UI taste |
-| Code review (always use a **fresh** session that didn't write it) | Opus 5.5 `high` or Fable 5.2 `high` (risky/arch) | Neon `high` or Sol `low`–`medium` (low noise) | Astra (very nitpicky) |
-| Mechanical edits, tests, scripts, worker subagents | Sonnet 5.5 `medium` or Hydrogen `medium`–`high` | Sol `low`–`medium` or Terra `medium` | Fable, Astra, Carbon, Argon |
+| Architecture, ambiguous multi-file refactor | Astra `high`, Fable 5.2 `high` or Neon `high`–`xhigh` | Astra `medium` or Opus 5.5 `high` | Work through competing designs before raising effort |
+| Migration with behavior checks, multi-stage repo build | Astra `high`, Persistent for repeated build/test cycles | Astra `medium` for a bounded port, Sol `high` for routine steps | Prefer Opus `high`–`xhigh` for finishing edge cases when verification is weak |
+| Root cause from thin evidence | Astra `high` or Fable / Opus `high` | Neon `high` or Astra `medium` with a repro | Get missing traces before escalating |
+| Bounded bug fix or feature with clear spec/repro | Astra or Opus `medium`, Neon `medium`–`high` | Sol `medium` or Hydrogen `high` | Avoid paying for flagship reasoning on mechanical changes |
+| Science, math, kernels, performance | Astra `xhigh` or `max`, Fable `high` or Neon `xhigh` | Astra `high` | Persistent if repeated experiments can measure improvement |
+| Data analysis across files and tools | Astra `high` for conflicting sources and calculations | Hydrogen `high` or Astra `medium` for a defined analysis | Verify totals against the source data |
+| Huge context (250K–1M), cross-document synthesis | Neon `high` or Carbon `high` | Hydrogen `high` | Astra API pricing changes above 272K input tokens |
+| Frontend design and working prototypes | Astra `high` for design plus implementation, Opus / Fable `high` for art direction | Astra `medium` with a reference | Compare rendered states on target screen sizes |
+| Games, 3D, Blender, animation | Fable `high`–`xhigh` for visual polish, Astra `high` for shaders, motion and playtesting | Opus `high` or Astra `medium` for one scoped change | Use Persistent when Codex can render or simulate, inspect and revise |
+| Release videos, audio sync, walkthroughs | Astra `high` for shot planning, compositing and edit review | Astra `medium` for a clip or timing check, Neon `high` for huge source sets | Verify media access. Use a renderer or generator for footage |
+| Code review in a fresh session | Opus `high` or Fable `high` for risky designs | Neon `high` or Sol `low`–`medium` for low noise | Astra 6.3 review precision is unverified |
+| Mechanical edits, tests, scripts, worker subagents | Sonnet 5.5 `medium` or Hydrogen `medium`–`high` | Sol `low`–`medium` or Terra `medium` | Avoid flagship rates for routine workers |
 | Reading-heavy scans, log lookups, high-volume extraction | Haiku 5.5 `medium`, Luna `low`–`medium`, or Hydrogen `low` | 3.6 Flash `minimal` (guardrails/classifiers) or 3.5 Flash-Lite `low` | 3.8 Flash (no `minimal`, slow at `low`) |
-| Creative writing, natural prose | Opus 5.5 `high` or Neon `medium`–`high` | Terra `medium` (well-scoped prose) | Fable ("Claude-speak"), Astra (terse) |
-| Planning / orchestrating worker subagents | Fable 5.2 `medium`–`high` or Neon `high` plans | Opus 5.5 / Hydrogen / Sol execute | Running workers on Fable / Astra |
+| Creative writing, natural prose | Opus 5.5 `high` or Neon `medium`–`high` | Terra `medium` (well-scoped prose) | Verify voice against a sample |
+| Planning / orchestrating worker subagents | Fable 5.2 `medium`–`high` or Neon `high`, Astra `high` for technical plans | Opus 5.5 / Hydrogen / Sol execute | Reserve expensive models for judgment calls |
 
 ## Per-provider quick ladders
 
@@ -42,16 +45,28 @@ Pick inside the provider the user is currently paying for or prefers; switch pro
 * **Skip for routine coding:** `Gemini 4 Carbon` and `Gemini 4 Argon` doubled to **$4/$20** on Dec 1, 2026 (more expensive than Neon), lack `xhigh`, and run 2–4× slower than Neon/Hydrogen. Only reach for Carbon `high` on stubborn low-level bugs or audits where Neon `xhigh` stalls.
 
 ### OpenAI (GPT-6 / Codex)
-* **Daily default:** `GPT-6.2 Sol` at **`medium`** (routine coding/PR edits) or **`high`/`xhigh`** (multi-step changes) ($2/$10, $0.10 cached; lowest cost per finished task across all labs). Use `low` only for narrow reviews or simple edits — coding quality drops noticeably at `low`.
-* **Heavy hitter:** `GPT-6.2 Astra` at **`medium`** (interactive, ~3–4s TTFT) or **`xhigh`** (hard reasoning/science; matches `max` on AA Index for 37% less cost and 36s vs 135–207s TTFT) ($8/$40; **2× input / 1.5× output cliff >272K tokens**). **Avoid `max` interactively.**
-* **Budget / specialized:** `GPT-6.1 Terra` at `low`–`medium` ($1/$5, supports `none`, strong vision/UI, weak deep knowledge; **never run Terra at `max`** — costs more and scores lower than Sol `high`). `GPT-6 Luna` ($0.10/$0.50) strictly for fast scans, extraction, and classification.
-* **Subscription note:** OpenAI tightened GPT-6.2 ChatGPT/Codex usage limits in late Nov 2026 (Astra hits limits ~40% faster, Sol ~25% faster). Keep Astra off routine subagents.
+* **Routine work** — GPT-6.2 Sol `medium` for everyday code and PR edits, `high` for multi-step changes, `low` for narrow reviews. Good for parallel workers at a quarter of Astra's standard API token rates.
+* **GPT-6.3 Astra** — start at `medium` for interactive work or `high` for a difficult task. Prefer 6.3 over 6.2 Astra at equal standard rates unless an existing evaluation or tool constraint favors 6.2.
+
+| Astra setting | When to choose it |
+|---|---|
+| `low` | A simple follow-up in an existing Astra session. Prefer Sol `medium` for a new budget coding task. |
+| `medium` | Best starting value for coding, a scoped migration, a UI pass or inspecting a recording. Large gain over `low`. |
+| `high` | Default for consequential multi-file work, debugging across services, design plus implementation, and scientific analysis. |
+| `xhigh` | Escalate for difficult terminal tasks, algorithms or conflicting constraints. Small average gain over `high`, flat on one repo benchmark. |
+| `max` | A particularly hard bounded research, science or repo problem where an extra correct result justifies over twice the average `xhigh` cost. |
+| Persistent | Multiple attempts can produce new evidence. Specify the check, stopping condition and budget. Use for render reviews, test-driven migrations or tuning against a benchmark. |
+
+Persistent is a separate mode. In Codex use ∞ or `/persistent` on supported clients. In the Responses API omit fixed effort and use [persistent reasoning](https://developers.openai.com/api/docs/guides/persistent-reasoning). Ultra uses parallel agents for divisible work where authorized. Neither is a portable fixed effort for workers.
+
+* **Budget or specialized** — GPT-6.1 Terra `low`–`medium` for scoped prose and vision. Prefer Sol `high` over Terra `max`. GPT-6 Luna for scans, extraction and classification.
+* **Budget check** — included Astra usage rose with 6.3 on Plus, Pro and Business. Metered tokens still cost more than Sol. Check plan limits separately from API costs.
 
 ## Cross-cutting rules
 
-1. **Always set both model and effort explicitly on subagents.** Subagents inherit the parent model by default; changing model does not carry effort across providers, and defaults differ (`Claude Code` defaults to `medium`; Gemini 4 Neon/Hydrogen API defaults to `high`; GPT-6.2 defaults to `medium`).
-2. **Avoid `max` everywhere by default.** Across Fable 5.2, Opus 5.5, GPT-6.2 Astra, and GPT-6.2 Sol, `max` multiplies wall-clock time and cost (2.5–4×) for negligible or negative real-world gain.
-3. **Judge cost per finished task, not token price.** Neon ($3/$15) is 1.5× Sol ($2/$10) per token, but emits ~1.7× more output tokens, making small tasks cost more on Neon; meanwhile Hydrogen ($1.50/$7.50) costs *less* per coding task than 3.8 Flash ($0.75/$3.75) because it finishes cleanly without loops.
+1. Choose both model and effort explicitly for authorized workers where supported. Respect client restrictions and verify the actual choices available. Defaults vary by provider.
+2. Use `max` selectively. GPT-6.3 Astra improves on some hard tasks at `max`. Older effort curves don't transfer across releases.
+3. **Compare cost per finished task.** Include retries, output length and tool charges. For example, Hydrogen cost less per completed coding task than 3.8 Flash in Bito's tests despite twice the token rate.
 4. **Switching models mid-session busts the prompt cache.** Pick the right model at session start (or hand off to a fresh subagent/session).
 5. **More parallel agents buy speed, not quality per token.** Fan out for wall-clock speed, not to stretch subscription quotas.
 
@@ -59,9 +74,10 @@ Pick inside the provider the user is currently paying for or prefers; switch pro
 
 * **Fable 5.2:** State goal, constraints, and definition of done (not step-by-step recipes). Ask for runnable evidence ("run it and show output"). Add a finish-line cue if it stops early or acts over-cautious, and keep long sessions lean so it doesn't silently hit context limits.
 * **Gemini 4 Neon:** Cut bloated legacy rules/ban-lists (contradictory prose wastes thinking tokens). For coding edits where thoroughness matters, explicitly ask it to **grep all callers, read full files under 400 lines, and run tests + `git diff` before finishing** — Neon defaults to peeking at slices and taking fewer verification loops than Opus. Check external API versions (March 2026 cutoff).
-* **GPT-6.2 Sol / Astra:** Explicitly require listing **blockers, missing files, and unverified assumptions** (OpenAI's own launch evals and AA flagged GPT-6.2 omitting obstacles/key facts more often than 6.1). Keep prompts tight and contract-driven.
+* **GPT-6.3 Astra** — state the outcome, allowed actions and evidence of completion. For release videos, supply the locked song and storyboard, require a rendered preview at phone size, then check lyric timing and readable UI against the audio. Set limits on paid generations and keep publishing separate. For games, test playability as well as screenshots.
+* **GPT-6.2 Sol and GPT-6.2 Astra** — ask for blockers, missing files and unverified assumptions. Both sometimes omitted obstacles in 6.2 evaluations.
 
 ## When to step up or step down
 
-* **Step up** when: two attempts fail or break adjacent code (move up a *model*, not just effort); a "bounded" fix spreads across services; Neon misses downstream callers or failure handling (switch to Opus `high` or add an explicit verification brief); or Sol misses subtle requirements at `low`/`medium` (bump to `high`/`xhigh` or Astra `xhigh`).
-* **Step down** when: a task is well-scoped with clear tests (Opus `medium`, Sol `medium`, Hydrogen `high`, or Neon `medium`–`high` instead of `xhigh`); work is pure grep/reading/log fetching (Haiku `medium`, Luna `low`, or Hydrogen `low`); or a session is chatty coordination (keep Fable/Neon/Astra at `medium` or below so they don't overthink every reply).
+* **Step up** if a bounded fix spreads across services or Sol misses subtle requirements. Try Sol `high` or Astra `high`. If Neon misses callers, give it explicit verification criteria or switch to Opus `high`. After repeated failures, check whether the task needs missing evidence, a different model, or a way to test the result before increasing effort.
+* **Step down** for well-scoped changes with clear tests (Sol or Opus `medium`, Hydrogen `high`), log retrieval (Haiku `medium`, Luna or Hydrogen `low`) and chatty coordination (`medium` or below).

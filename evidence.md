@@ -1,11 +1,11 @@
 # Model and effort cheat sheet for delegated coding sessions
 
-Last reviewed 2026-12-01 (expanded from the 2026-11-14 Claude-only edition to cover Gemini 4 and GPT-6.2/6.1/6). Re-check when the next major model wave ships or pricing schedules change.
+GPT-6.3 Astra reviewed 2026-12-11. Other sections retain the 2026-12-01 review. Recheck when new models or prices change the tradeoffs.
 
 Models covered:
 - **Anthropic:** Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5 (`low`, `medium`, `high`, `xhigh`, `max`)
 - **Google:** Gemini 4 Neon, Gemini 4 Hydrogen, Gemini 4 Carbon, Gemini 4 Argon (`low`, `medium`, `high`, `xhigh` on Neon/Hydrogen; `low`–`high` on Carbon/Argon), plus Gemini 3.8 Flash, Gemini 3.6 Flash, Gemini 3.5 Flash-Lite
-- **OpenAI:** GPT-6.2 Astra, GPT-6.2 Sol (`low`–`max`, no `none`), GPT-6.1 Terra, GPT-6 Luna (`none`–`max`)
+- **OpenAI:** GPT-6.3 Astra (five fixed levels plus Persistent mode), GPT-6.2 Astra, GPT-6.2 Sol (`low`–`max`, no `none`), GPT-6.1 Terra, GPT-6 Luna (`none`–`max`)
 
 **Evidence grades**
 - **A**: Lab-published (Anthropic, Google DeepMind, or OpenAI model cards, system cards, pricing/effort docs, or third-party benchmarks reported in them).
@@ -18,7 +18,45 @@ Models covered:
 
 ---
 
-## Cross-provider headline benchmarks (Nov 2026)
+## GPT-6.3 Astra — 2026-12-11
+
+### Effort and cost (M)
+
+[Artificial Analysis leaderboard](https://artificialanalysis.ai/leaderboards/models), [model results](https://artificialanalysis.ai/models/gpt-6-3-astra) and [v5.0.2 methodology](https://artificialanalysis.ai/methodology/intelligence-benchmarking). Snapshot of all six variants from the leaderboard's per-model data, rounded to one decimal. Dollars are weighted average API cost per **Index** task. Individual tests have different costs. Comparable 6.3 timing data was unavailable at review time.
+
+| Setting | AA Index | $/task | Terminal-Bench 4.1 | FrontierCode-AA 2.0 | Terminal-Bench-Science | HLE-Diamond |
+|---|---:|---:|---:|---:|---:|---:|
+| `low` | 43.2 | $0.39 | 48.5% | 23.3% | 41.9% | 45.9% |
+| `medium` | 57.2 | $1.01 | 60.6% | 44.8% | 73.3% | 56.2% |
+| `high` | 61.1 | $1.95 | 64.1% | 45.0% | 78.1% | 66.0% |
+| `xhigh` | 62.2 | $2.74 | 66.7% | 44.6% | 79.0% | 69.1% |
+| `max` | 64.0 | $6.13 | 66.2% | 48.4% | 82.9% | 73.9% |
+| Persistent | 63.0 | $18.53 | 63.6% | 48.1% | 79.0% | 74.6% |
+
+### How to choose (I, based on M)
+
+- **Start at medium.** Moving from low to medium adds 14 Index points and almost doubles the FrontierCode score. For approximately the same benchmark spend as Astra low, GPT-6.2 Sol medium scored 52.4 at $0.41. Sol remains attractive for routine workers. Astra medium costs the same per Index task as Sol max and scores about the same overall, with stronger science results.
+- **Compared with 6.2 Astra**, medium holds roughly the same Index score (57.2 vs 57.0) for 38% less spend. At xhigh, 6.2 still scored 49.0% on FrontierCode vs 44.6% for 6.3 and cost $2.52 vs $2.74 per Index task. Keep a proven 6.2 repo workflow if local tests agree. At max, 6.3 gained 1.8 Index points for about 53% more per task.
+- **High is the practical upgrade for hard work.** Versus medium, the biggest gains here are on HLE-Diamond and science. FrontierCode barely moves through xhigh. High scores close to Neon xhigh (61.5 at $6.44) and Fable high (61.9 at $9.08) on the Index. Fable high still leads on FrontierCode (49.1%), and Neon high scores better on AutomationBench-AA (79.2% vs Astra high's 74.1%). Choose for the workload.
+- **Xhigh buys a modest improvement** on the Index for about 41% more spend than high. It's worth trying for hard terminal work, with a small, uncertain edge. The [launch charts](https://openai.com/index/introducing-gpt-6-3-astra/) (A) actually reverse high and xhigh on Terminal-Bench (65.5% vs 64.8%). Keep each comparison within its evaluation. Small differences can be noise.
+- **Max earns a place on bounded hard problems.** Versus xhigh, it adds about four points each on science and repo changes, for 2.2× the cost. The old 6.2 conclusion that max adds nothing to the Index no longer holds.
+- **Persistent needs a reason to iterate.** It cost about 3× max with a slightly lower overall score. On OpenAI's separate tests with up to 24 hours, persistent improved over max on open math (67.3% to 78.5%) and KernelGen 1P v4 (60.8% to 76.5%). Prefer it when new test results, rendered frames or measurements can steer the next attempt. Avoid using it to compensate for missing inputs.
+
+### What changed and what remains uncertain (A, I)
+
+- **Migration and technical work.** In [OpenAI's launch comparison](https://openai.com/index/introducing-gpt-6-3-astra/), Astra led Vals Code Migration at 89.6% vs Fable 5.2 at 85.8%, Opus 5.5 at 80.5% and Neon at 75.8%. Pair a port with behavior checks. On OpenAI’s internal business data analysis test, Astra scored 51.0%, Neon 45.7%, Fable 43.5% and Opus 38.9%. Validate results against source totals. The [system card](https://deploymentsafety.openai.com/gpt-6-3-astra) also reports strong optimization results but only a small change in internal research debugging. A migration score alone cannot settle general code quality or PR review precision.
+- **Visual work.** OpenAI reviewers preferred 6.3 to 6.2 in nearly four of five website comparisons across 855 prompts. LVBench video Q&A rose from 89.5% to 90.6%, with estimated cost per answer falling from $5.11 to $0.26. The evidence supports trialing 6.3 for frontend work and reviewing motion and sound together. No matched creative comparison against Fable, Opus or Neon was verified. Effort choices for games and video are provisional. For a close call, compare the same short scene at the same budget, judging readability, sync, visual continuity and revision quality.
+- **Permissions.** The system card reports more success working around permitted obstacles but more violations on its targeted warnings test (17.4% to 29.3%). Specify allowed operations and a stopping rule for long runs. Keep publication, paid media calls and other consequential steps within the user's authorization.
+
+### Settings and budget (A)
+
+- [Model and pricing](https://developers.openai.com/api/docs/models/gpt-6.3-astra) — `gpt-6.3-astra` supports the five fixed levels above. Standard API input / cached input / output per million tokens is $8 / $0.40 / $40. Above 272K input tokens the entire request costs $16 / $0.80 / $60 per million. The API allows up to 922K input in a 1.05M window. Fast mode is available, Ultrafast isn't.
+- [Codex models](https://learn.chatgpt.com/docs/models) and [usage](https://learn.chatgpt.com/docs/pricing) — 272K default Codex context for Astra. The launch announced 3× included usage vs 6.2 Astra for Plus, Pro and Business. Metered standard credit rates remain the same as 6.2 Astra, 4× Sol per token. Actual usage depends on the task.
+- [Codex Persistent](https://learn.chatgpt.com/docs/long-running-work?surface=app) is available via ∞, `/persistent` or `/goal` on supported clients. [Responses API persistent reasoning](https://developers.openai.com/api/docs/guides/persistent-reasoning) uses a deadline and the clock tool with fixed effort omitted. [Video understanding](https://developers.openai.com/api/docs/guides/tools-video-understanding) lets the model inspect frames and audio. Producing finished footage still requires rendering or generation tools.
+
+---
+
+## Cross-provider headline benchmarks (historical, Nov 2026)
 
 Compiled from Artificial Analysis Intelligence Index v5.0.1/v5.0.2, AA Coding Agent Index, Vals Index, Terminal-Bench 4.1, and Cognition FrontierCode 2.0 (checked 2026-11-18 to 2026-12-01; **M** unless marked **A**):
 
@@ -82,7 +120,9 @@ Google launched four Gemini 4 models across Oct–Nov 2026 (Argon Oct 13, Carbon
 
 ---
 
-## OpenAI GPT-6 family (GPT-6.2, 6.1, 6)
+## Earlier OpenAI models (GPT-6.2, 6.1, 6) — historical Nov 2026
+
+In this section Astra means 6.2. Its latency, review behavior and quota observations apply to that release.
 
 OpenAI launched GPT-6.2 Astra and GPT-6.2 Sol on Nov 17, 2026, alongside GPT-6.1 Terra (Oct 26) and GPT-6 Luna (Sep 22). All share a 1.05M API context window (Codex caps default context at 272K for Astra / 500K for Sol unless overridden) and 128K max output.
 
@@ -97,7 +137,7 @@ OpenAI launched GPT-6.2 Astra and GPT-6.2 Sol on Nov 17, 2026, alongside GPT-6.1
 | `xhigh` | **62 · $2.52 · 36s · 5.9m** | **56 · $0.65 · 23s · 5.1m** | 45 · $0.40 | 23 · $0.10 |
 | `max` | 62 · $4.00 · 135–207s · 10.4m | 57 · $1.01 · 62–79s · 7.9m | 51 · $0.96 | 28 · $0.15 |
 
-- **Astra's sweet spots:** `medium` for interactive hard tasks (~3–4s TTFT, score 57); **`xhigh`** for deep reasoning/science (matches `max` at 62 for 37% less cost and 36s vs 2–3.5 min TTFT). **`max` adds 0 index points over `xhigh`.**
+- **6.2 Astra's sweet spots:** `medium` for interactive hard tasks (~3–4s TTFT, score 57); **`xhigh`** for deep reasoning/science (matches `max` at 62 for 37% less cost and 36s vs 2–3.5 min TTFT). **`max` adds 0 index points over `xhigh`.**
 - **Sol's sweet spots:** **`medium`** for everyday coding ($0.41/task, ~3s TTFT); **`high`–`xhigh`** for multi-step work ($0.56–$0.65, nearly matching Astra `medium` for ~1/3 the price).
 - **Terra trap:** At `max`, Terra costs **$0.96 for 51** while Sol `high` costs **$0.56 for 55** — never run Terra above `medium` (`high` at most).
 - **Long-context cliff (A):** Astra and Terra double input/cache rates and 1.5× output rates above **272K input tokens** (for the entire request).
@@ -166,6 +206,7 @@ Models: Fable 5.2 (launched 2026-11-09), Opus 5.5, Sonnet 5.5, Haiku 5.5.
 
 ## Open questions
 
+- How does Astra 6.3 compare on real PR review precision, frontend taste and release-video edits at matched budgets? Which effort levels minimize end-to-end latency once retries are counted?
 - Very few controlled head-to-heads run all three labs inside the **exact same** harness (e.g. OpenCode) at matched effort (`medium` and `high`) on multi-file real-repo PRs — Agent Duel is the closest live signal so far.
 - No rigorous head-to-head on **Neon vs Opus vs Sol** specifically for adversarial PR code review precision/recall (CodeRabbit covered Fable/Astra/Sol, not Neon/Opus).
 - Gemini 4 Neon vs Hydrogen on long (>100-turn) OpenCode sessions with compaction hasn't been systematically benchmarked yet.

@@ -1,0 +1,5 @@
+variant,device,visitors,conversions
+original,mobile,900,90
+original,desktop,100,40
+redesign,mobile,100,8
+redesign,desktop,900,342

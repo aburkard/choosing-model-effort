@@ -1,0 +1,42 @@
+model,effort,score,usd
+Claude Fable 5.2,low,35.26,2.623
+Claude Fable 5.2,medium,38.78,3.103
+Claude Fable 5.2,high,46.24,8.402
+Claude Fable 5.2,xhigh,50.18,17.734
+Claude Fable 5.2,max,48.23,55.868
+Claude Haiku 5.5,low,10.59,0.065
+Claude Haiku 5.5,medium,14.05,0.097
+Claude Haiku 5.5,high,19.27,0.139
+Claude Haiku 5.5,xhigh,22.92,0.226
+Claude Haiku 5.5,max,28.93,0.366
+Claude Opus 5.5,low,14.85,0.746
+Claude Opus 5.5,medium,31.43,1.699
+Claude Opus 5.5,high,36.27,2.423
+Claude Opus 5.5,xhigh,44.72,5.184
+Claude Opus 5.5,max,47.34,12.821
+Claude Sonnet 5.5,low,9.66,0.369
+Claude Sonnet 5.5,medium,14.96,0.482
+Claude Sonnet 5.5,high,22.95,1.066
+Claude Sonnet 5.5,xhigh,36.5,3.315
+Claude Sonnet 5.5,max,42.24,19.941
+GPT-6.2 Sol,low,33.14,0.402
+GPT-6.2 Sol,medium,38.29,0.685
+GPT-6.2 Sol,high,39.72,0.876
+GPT-6.2 Sol,xhigh,39.78,0.98
+GPT-6.2 Sol,max,43.76,1.287
+GPT-6.3 Astra,low,18.29,0.74
+GPT-6.3 Astra,medium,35.3,1.34
+GPT-6.3 Astra,high,39.34,2.22
+GPT-6.3 Astra,xhigh,43.9,2.89
+GPT-6.3 Astra,max,44.12,4.56
+Gemini 4 Carbon,low,31.53,7.723
+Gemini 4 Carbon,medium,40.9,4.486
+Gemini 4 Carbon,high,42.62,5.057
+Gemini 4 Hydrogen,low,10.52,0.353
+Gemini 4 Hydrogen,medium,28.21,0.901
+Gemini 4 Hydrogen,high,38.23,2.404
+Gemini 4 Hydrogen,xhigh,38.87,4.953
+Gemini 4 Neon,low,27.41,0.959
+Gemini 4 Neon,medium,38.16,2.174
+Gemini 4 Neon,high,46.24,4.382
+Gemini 4 Neon,xhigh,44.83,7.666

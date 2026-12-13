@@ -1,10 +1,14 @@
 # choosing-model-effort
 
-A short task-to-model reference for Codex, Claude Code and Gemini through Antigravity. The [skill](SKILL.md) suggests one starting point and when to change it. [Evidence](evidence.md) holds model IDs, measured tradeoffs, competing results and sources. Last reviewed 12 December 2026.
+A short task-to-model reference for Codex, Claude Code and Gemini through Antigravity. The [skill](SKILL.md) suggests one starting point and when to change it. [Evidence](evidence.md) holds measured tradeoffs, competing results and sources. Last reviewed 13 December 2026.
 
 ## Use
 
 Select a model only when needed. An explicit request takes priority. The guide neither starts an agent nor changes the default provider. It does not require opening the research notes for routine tasks.
+
+## Comparisons
+
+[Model notes](models.md) explain effort, access and retries. [Benchmark lookup](benchmarks/guide.md) covers the offline data and release refresh. [Local comparisons](evals/replay.md) describe repeatable checks on real workflows. Only load the relevant reference.
 
 ## Subscription limits
 

@@ -1,56 +1,30 @@
-# Model selection evidence · 12 December 2026
+# How to weigh the evidence · 13 December 2026
 
-Open this for an explanation or an update. The short [guide](SKILL.md) is a starting policy for interactive, subscription-backed work. Benchmark costs below are published API estimates. Subscription usage, context occupancy, latency and answer quality are separate quantities. An extra review is worthwhile when it produces a verifiable improvement.
+Use the [short guide](SKILL.md) for a pick. Open [model notes](models.md) for effort and harness differences or [benchmark lookup](benchmarks/guide.md) for scores, cost, time and Pareto comparisons. Recommendations are for subscription-backed work.
 
-## Available choices
+## Which result should change a decision?
 
-Use the live client catalog and honor the requested provider. These are model IDs to look for, not guaranteed entitlements. Pin a supported effort when comparing models. In T3 the option keys observed were `reasoningEffort` for Codex, `effort` for Claude and `thought_level` for Antigravity. Verify the current keys before launching. A worker that lacks the necessary files or tools cannot replace a worker that has them.
+1. **Closest evidence** — repeated work on the same task, harness and effort with a meaningful verifier. Prefer a track record on your actual work over a generic ranking.
+2. **Comparable measurement** — a matched task benchmark helps shortlist candidates. Check what counts as success, tool access, reasoning setting, version and run variance. Different effort settings and harnesses can reverse rankings.
+3. **Field judgment** — a skilled practitioner's example can be more relevant to taste, persistence and collaboration than a composite. Record who saw what, where it failed and what would reverse the recommendation. A † in the short guide marks a judgment where direct comparative evidence is thin.
 
-- **OpenAI** — `gpt-6.3-astra`, `gpt-6.2-sol`. The [Astra API](https://developers.openai.com/api/docs/models/gpt-6.3-astra) accepts low, medium, high, xhigh and max. [Persistent reasoning](https://developers.openai.com/api/docs/guides/persistent-reasoning) is a separate mode. Use a measurable goal, stopping rule and budget. Don't pass Persistent or Ultra as a portable worker effort. The CLI advertised Sol 6.2 even when a T3 manifest listed 6.1. If Sol is missing, Opus medium is a reasonable alternative for routine patches.
-- **Anthropic** — `claude-opus-5-5`, `claude-fable-5-2`, `claude-sonnet-5-5`, `claude-haiku-5-5`. Check [effort support](https://platform.claude.com/docs/en/build-with-claude/effort) and [Fable access](https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan). Start with Opus high if Fable is unavailable and the user left the choice open. Sonnet medium is a useful worker for a written spec with acceptance tests. Raise Haiku from low to medium when it needs to use tools.
-- **Google** — `gemini-4-neon`, `gemini-4-hydrogen`. T3 selects effort separately. The standalone CLI can combine name and effort, e.g. `gemini-4-neon-high`. [Antigravity models](https://antigravity.google/docs/models/) and the CLI list support low through xhigh on both. Hydrogen medium fits repeatable extraction, high fits bounded tool workflows. Carbon has no default assignment. Its high setting offers no reliable edge over Neon high in the coding comparisons below.
+### What to look up
 
-## When the choice is close
+| Question | Signal | Main caveat |
+|---|---|---|
+| How far does more effort go? | [Artificial Analysis](https://artificialanalysis.ai/leaderboards/models) score versus cost or estimated time at each setting | Composite, rounded and sensitive to task mix. A cheap API run can draw heavily on a plan. |
+| Who can change a difficult repo? | [FrontierCode](https://cognition.com/frontiercode) with native agents, [CursorBench](https://cursor.com/evals) within Cursor, AA Terminal-Bench for shell work | Harness, scoring and retry rules differ. Keep the three rankings separate. |
+| Can it complete this specific workflow? | Vals, Plotly, Autosheet, TimelineBench and Blender tests below | Check the exact tools and model version. A different interface can matter more than the model. |
+| Will people like the result? | Blind preference boards, practitioner demos and a small local sample | Looks, functional quality and maintainability need separate verdicts. |
+| Can it work unattended? | [METR time horizons](https://metr.org/time-horizons/) and local milestone completion | METR reports task length in human-expert time at a given reliability, not how long a particular agent runs. |
 
-- **Claude.** Give Fable the goal, constraints and acceptance check. Ask for runnable evidence and outstanding risks. For weakly tested changes, use Opus high to trace edge cases before raising effort. Check [Fable plan access](https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan). On Max and Ultra, Fable can use up to half the shared weekly allowance. Check remaining usage before long runs or parallel reviews.
-- **Gemini.** For a multi-file edit, give Neon a concise contract and ask it to trace affected callers, run the relevant tests and inspect the diff. If it missed a consumer, supply the missing check or use a fresh Opus high review. For tuning, specify what must stay correct, how to measure improvement and when to stop.
-- **Codex.** Ask for blockers and untested assumptions. Use Astra low for a simple follow-up if available, medium for a bounded port with checks, high for cross-service changes and xhigh for a stubborn bounded problem. Compare max against an extra verification pass. For metered [Astra API](https://developers.openai.com/api/docs/models/gpt-6.3-astra) requests above 272,000 input tokens, long-context rates apply to the whole request. Check current terms separately for subscriptions.
-- **Creative work.** For art direction try Fable high with a reference. For implementation use Astra high and inspect a rendered result at the intended size. Check controls and frame times for games. For video, give the model the source audio, storyboard, generation budget and target device. Check sync and readability on a rendered preview. Publishing needs separate authorization. For voice-sensitive revisions, compare a short sample before raising Opus to high.
-- **Parallel reviews.** Assign independent risks or hypotheses. Each worker reads its own input and uses its provider's allowance. The parent's window carries the brief, returned messages and anything it reopens. Compare total usage, elapsed time and distinct verified findings. See [Codex subagents](https://developers.openai.com/codex/subagents/) and [Claude subagents](https://code.claude.com/docs/en/sub-agents).
+[Practitioners comparing coding effort](https://www.reddit.com/r/codex/comments/1w9s9ob/which_coding_benchmark_can_still_be_trusted_where/) use AA's cost view but also recommend replaying closed tickets to catch regressions. [OpenAI's SWE-bench Verified audit](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/) describes contamination and flawed tests. Avoid relying on mature public pass rates alone. There is no universal ordering.
 
-## How much thinking to buy
+## What changes with effort
 
-**Astra.** The [Artificial Analysis model page](https://artificialanalysis.ai/models/gpt-6-3-astra) and [v5.0.2 methodology](https://artificialanalysis.ai/methodology/intelligence-benchmarking) explain the composite. The [effort-by-effort readout](https://agentspulse.github.io/tutorials/gpt-6-3-astra-cost/) is a secondary transcription of the AA charts. Values are a snapshot. Dollar figures are mean composite task cost. The terminal and repository columns are scores on individual evaluations.
-
-| Effort | Index, rounded | USD/task | Terminal-Bench 4.1 | FrontierCode-AA 2.0 |
-| --- | ---: | ---: | ---: | ---: |
-| Low | 43 | 0.39 | 48.5% | 23.3% |
-| Medium | 57 | 1.01 | 60.6% | 44.8% |
-| High | 61 | 1.95 | 64.1% | 45.0% |
-| Xhigh | 62 | 2.74 | 66.7% | 44.6% |
-| Max | 64 | 6.13 | 66.2% | 48.4% |
-
-Medium delivers the biggest observed improvement over the preceding step. High is a reasonable choice when integration errors are costly. Xhigh can help terminal work. Max bought more on one repository suite and little on another. [OpenAI’s launch results](https://openai.com/index/introducing-gpt-6-3-astra/) use different snapshots and settings. Keep the tables separate. A [single-user Codex allowance test with replies](https://www.reddit.com/r/codex/comments/1yj0nph/i_tested_astra_63_vs_sol_62_at_medium_thinking/) also illustrates why a lower token count need not imply a smaller plan deduction. Percentage readings on a short run are noisy.
-
-## Effort changes the ranking
-
-[Cognition FrontierCode 2.0](https://cognition.com/frontiercode), 11 December update, all reasoning levels. Each cell is **weighted score percent / mean USD per rollout**, rounded from the published leaderboard data. Blocking failures score zero. Claude, Gemini and GPT use Claude Code, Antigravity CLI and Codex respectively. These figures measure the combination of model and harness. Costs use the benchmark's API price assumptions and do not predict subscription quota.
-
-| Model | Low | Medium | High | Xhigh | Max |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Fable 5.2 | 35.3 / 2.62 | 38.8 / 3.10 | 46.2 / 8.40 | 50.2 / 17.73 | 48.2 / 55.87 |
-| Opus 5.5 | 14.9 / 0.75 | 31.4 / 1.70 | 36.3 / 2.42 | 44.7 / 5.18 | 47.3 / 12.82 |
-| Sonnet 5.5 | 9.7 / 0.37 | 15.0 / 0.48 | 23.0 / 1.07 | 36.5 / 3.32 | 42.2 / 19.94 |
-| Haiku 5.5 | 10.6 / 0.07 | 14.1 / 0.10 | 19.3 / 0.14 | 22.9 / 0.23 | 28.9 / 0.37 |
-| Gemini 4 Neon | 27.4 / 0.96 | 38.2 / 2.17 | 46.2 / 4.38 | 44.8 / 7.67 | — |
-| Gemini 4 Hydrogen | 10.5 / 0.35 | 28.2 / 0.90 | 38.2 / 2.40 | 38.9 / 4.95 | — |
-| Gemini 4 Carbon | 31.5 / 7.72 | 40.9 / 4.49 | 42.6 / 5.06 | — | — |
-| GPT-6.3 Astra | 18.3 / 0.74 | 35.3 / 1.34 | 39.3 / 2.22 | 43.9 / 2.89 | 44.1 / 4.56 |
-| GPT-6.2 Sol | 33.1 / 0.40 | 38.3 / 0.69 | 39.7 / 0.88 | 39.8 / 0.98 | 43.8 / 1.29 |
-
-[Cognition's methodology](https://cognition.com/frontiercode) distinguishes this score from pass rate. Small gaps without uncertainty estimates are weak evidence. In particular, the observed differences between Astra xhigh and max, and between Hydrogen high and xhigh, offer little basis for a blanket escalation.
-
-[CursorBench 4.1](https://cursor.com/evals), 18 November update, evaluates ambiguous multi-file tasks in Cursor. Neon low, medium, high and xhigh scored 45.5, 57.7, 63.7 and 65.4%. High to xhigh raised cost from $6.54 to $10.67. Fable high, xhigh and max scored 56.5, 58.8 and 61.3%, costing $10.51, $17.84 and $48.11. Both models improve at the last step here and regress on FrontierCode. CursorBench's displayed Astra results in this snapshot are for 6.2. Never transfer them to 6.3.
+- **Interactive speed.** [AA's Astra and Sol table](https://artificialanalysis.ai/models/comparisons/gpt-6-3-astra-vs-gpt-6-2-sol) puts Astra medium and Sol max at the same rounded index (57) and cost ($1.01), but estimates 2.3 versus 10.9 minutes per task. On native FrontierCode, Sol max instead scores 43.76% versus Astra medium's 35.30%. Optimize for the job.
+- **Extra reasoning.** [Neon high to xhigh](https://cursor.com/evals) rises from 63.7 to 65.4% in Cursor, but drops from 46.24 to 44.83% on [native FrontierCode](https://cognition.com/frontiercode). Fable xhigh to max similarly rises in Cursor and declines on FrontierCode. Both cost more in each suite. For Astra 6.3, Cursor now reports 56.5/62.1/64.4/67.7% from medium through max. Do not mix in 6.2 scores.
+- **Measurement.** The [Astra launch](https://openai.com/index/introducing-gpt-6-3-astra/) and AA have different settings and snapshots. A [single-user subscription comparison](https://www.reddit.com/r/codex/comments/1yj0nph/i_tested_astra_63_vs_sol_62_at_medium_thinking/) illustrates why token count alone cannot estimate allowance. Small percentage changes are noisy.
 
 [Anthropic's Fable system card](https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf), November, §§8.4, 8.8, 8.10.1, reports earlier numbers. On FrontierCode 22 of 660 max attempts timed out. On ProgramBench, adding a remaining-context count after each step moved Fable from 85.6 to 91.6%, while Opus went from 91.2 to 91.1%. T3's visible context gauge helps the user monitor this. It does not establish that the model receives the same feedback.
 
@@ -65,6 +39,24 @@ Medium delivers the biggest observed improvement over the preceding step. High i
 **Code review.** [CodeRabbit's December 11 Astra evaluation](https://www.coderabbit.ai/blog/gpt-6-3-astra-code-review) tested 6.3 medium twice against 69 known bugs, averaging 68.8% recall and 31.5% precision against those labels. The pipeline could still complete with gaps. [Fable](https://www.coderabbit.ai/blog/fable-5-2-vs-gpt-6-2-astra-sol) caught 63–66 of 81 issues on one set and 49–54 of 85 on another. [Opus](https://www.coderabbit.ai/blog/opus-5-5-model-review) Standard and Max are multi-stage pipeline configurations. Different PRs and settings prevent a direct ranking. An unmatched comment may still be valid. [Greptile's July study](https://www.greptile.com/blog/model-inversion) gives a rationale for trying a different model family on critical reviews, with older models and an automated judge. Ask for the failing case, location, impact and check, then verify it.
 
 **Visual work and prose.** [Arena WebDev, December 10](https://arena.ai/leaderboard/code/webdev) placed Opus max and Fable xhigh first and second among human-ranked entries. Astra 6.3 max had an automated entry. [Moe Lueker's five blind design tests](https://moelueker.com/blog/gemini-4-neon-vs-opus-5-5-vs-gpt-6-2) favored Neon over Opus 180 to 164, with Neon xhigh versus Opus high, different clients and one attempt. [Eval Forge's six builds of one game](https://github.com/eval-forge/opus-v-fable/blob/main/index.html) put Fable xhigh first in hands-on play while Opus max led the rubric. [Arena Creative Writing, November 22](https://arena.ai/leaderboard/chat/text/creative-writing) placed Fable max, Opus high and Neon xhigh in its top five. Neither maximal effort nor any single voice follows from these results. Compare drafts against the intended audience.
+
+## Research, spreadsheets and analytics
+
+| Test | Observed outcome | How far it transfers |
+|---|---|---|
+| [Vals Legal Research v2](https://www.vals.ai/benchmarks/legal_research) | Carbon 63.94%, Neon 63.46%, Hydrogen 61.06%, Astra 58.17% | A case for Gemini with actual retrieval access. A private US legal workflow cannot settle general web quality. |
+| [Vals Finance Agent v2.1](https://www.vals.ai/benchmarks/fabv2-1) | Fable 69.47%, Neon 68.56%, Opus 67.85%. Times 3m28s, 20m32s, 33m00s | Multi-tool research. Narrow score differences and a very different time ordering from AA. |
+| [Vals Excel Modeling v1.1](https://www.vals.ai/benchmarks/emb-v1-1) | Astra 78.23%, Fable 77.38%, Neon 76.46%, Opus 75.84%, Hydrogen 75.80% | Complex financial formulas. Treat the leaders as close. Verify with changed inputs. |
+| [AutosheetBench](https://autosheet.com/blog/gemini-4-neon-is-pretty-good-at-excel) | Same Excel add-in, 187 tasks. Opus medium 97.3%, Neon high 96.3%. Native Claude in Excel with Opus high scored 91.4%. | Vendor test. The difference across harnesses and settings exceeds the first two models' gap. |
+| [Plotly DataAnalyticsBench](https://plotly.com/blog/gpt-6-3-astra-plotly-data-analytics-bench/) | Neon, Hydrogen and Fable reached 43/43. Astra 6.3 reached 39 then 40, including 20/20 straightforward questions in run one. | One warehouse with a ceiling effect. Look for omitted caveats, coverage gaps and seasonality. |
+
+## Games, Blender and sound
+
+Scores are a moving snapshot. Effort on preference boards is often unspecified. Keep the ratings within each board.
+
+- **Playable games.** On [HTML single-prompt games](https://intelligence.ai/leaderboard/code/game-dev), Astra 6.3 max rated 1651, Fable 5.2 1504, Sol 6.2 1429, Opus 5.5 1424 and Neon 1394. [Agentic Three.js](https://intelligence.ai/leaderboard/code/agentic-game-dev) had Opus 5.5 high at 1408 in a different field. Neither result establishes the best game designer. [Matt Shumer](https://somethingbig.ai/gpt-6-3-review) liked Opus coordinating Astra 6.3 implementation, an early-access observation from a game-platform developer.
+- **Blender.** [Refresh, 20 workflows](https://www.refresh.dev/blog/blenderbench) found mean reward 0.686 for GPT-6 Astra and 0.642 for Opus 5.5, but Opus led the three modeling tasks 0.665 to 0.516. The [preliminary preference board](https://intelligence.ai/leaderboard/code/blender) had those models within one point. Neither tests 6.3. [Kingy's direct 6.3 trial](https://kingy.ai/blog/gpt-6-3-astra-blender-portrait-shot-test/) passed 18 checks on all three scripts yet camera roll differed by 180°. The tester ran Blender. Require a rendered frame and an editable file in a tool-control trial.
+- **Music video.** [Code to Video](https://intelligence.ai/leaderboard/code/code-to-video) rated Astra 6.3 max 1501, Fable 1441, Neon 1344 and Opus 1324. This says little about cutting existing footage. [TimelineBench](https://timelinebench.tensortest.com/) reports 18/56 edits resolved by Opus 5.5 and 15/56 by older GPT-6 Astra with different guidance and overlapping intervals. [Shumer](https://somethingbig.ai/gpt-6-3-review) preferred Fable 5.2 for editorial judgment. Beat accuracy and musical taste need a local comparison.
 
 ## Practitioner disagreements worth testing locally
 
@@ -91,8 +83,6 @@ Medium delivers the biggest observed improvement over the preceding step. High i
 - [Lech Mazur’s matched story comparison](https://github.com/lechmazur/writing) placed Astra high first, with overlapping intervals for the previous Astra. Model judges graded constrained fiction. For personal voice, supply a sample and compare a paragraph before scaling. Claude's lightweight CLI is also a practical choice when minimal coding context matters.
 - [CodeRabbit’s medium-effort replay](https://www.coderabbit.ai/blog/gpt-6-3-astra-code-review) recovered 65.2% and 72.5% on two passes of the same 69 known issues. One pass can miss a defect. The 31.5% precision figure measures matches to labeled issues, not the proportion of true claims. An alternate reviewer is worth trying for consequential risks. Verify assumptions against the actual diff.
 
-## How to update
+## Recheck after a release
 
-Recheck the model IDs, release dates, effort options and task definitions. Keep per-attempt scores distinct from verified success, model preference and time spent. A different harness, prompt, test suite or retry policy can reverse a ranking. Prefer a small, blinded replay of current work when evidence disagrees. Record the effort, wall time, cached and new tokens, actual provider quota if available, failures and manual corrections.
-
-Older OpenCode classifier experiments and superseded model tables remain in version history. They tested different tasks. Only promote a model into the short guide when it changes a recurring choice.
+Follow the [refresh process](benchmarks/guide.md#refresh-after-a-release) and [local replay](evals/replay.md). A measured advantage on one task is a reason to try a new setting there. Promote it to the short guide when it changes a recurring decision. Leave superseded results in Git.

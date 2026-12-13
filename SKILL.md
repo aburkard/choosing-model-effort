@@ -1,43 +1,52 @@
 ---
 name: choosing-model-effort
-description: Choose a model and reasoning effort across Codex, Claude and Gemini for a task, worker configuration, retry or quality and quota tradeoff.
+description: Choose a model and reasoning effort across Codex, Claude and Gemini for a task, T3 worker, retry or quality, latency and subscription tradeoff.
 ---
 
-# Model and effort
+# Choose a model and effort
 
-Honor explicit choices. If unavailable, say so and wait for a new choice. Keep a capable current model with useful context. For authorized workers, check live options and tools, then specify model and effort where supported.
-
-## Subscription limits in T3
-
-For close calls, substantial new work or a batch of workers, run `python3 scripts/quota.py` once from this skill’s directory. Ignore stale or missing data.
-
-Check session, weekly and model caps together. Avoid exhausted pools. Conserve quota when its remaining fraction is well below the fraction of time left. Among comparably capable choices, favor ample quota resetting soon. With Codex at 10% for five days and Gemini at 90% until tomorrow, try Neon high for a well-tested migration. Raise effort only for a task-specific benefit. Never enable overage or substitute API credits.
+Honor requested settings. If unavailable, report that and wait for a new choice. Keep a capable session with useful context. Use the table for new work, an authorized worker or a change of approach. Check the actual harness has the inputs, tools, access and effort options the job requires.
 
 ## Quick picks
 
-Match the main goal first. With no clear match, start at **GPT-6.3 Astra medium**. Astra below means 6.3, Opus and Haiku mean 5.5, Fable means 5.2 and Neon means Gemini 4 Neon.
+Match the hardest part to verify. Prefer a specific task over a generic workflow. Start with **bold** or use a capable alternative. A † marks a judgment call with limited direct evidence. Efforts are recommendations even when the benchmark used a different setting.
 
-| Task | Start with | What changes the choice |
-|---|---|---|
-| Extract facts, classify, scan logs | Haiku medium | For a huge source set or scattered evidence, Neon high. Ask for locations. |
-| Bounded fix, tests or small feature | Opus medium | GPT-6.2 Sol medium for repeated, easily checked patches. |
-| Routine worker with a written spec and checks | Sonnet 5.5 medium | Within Gemini, use Hydrogen medium for extraction or high for tool use. |
-| Diagnose an intermittent failure | Astra high | Get missing logs or a reproducer before spending more effort. |
-| Cross-service bug, migration, implementation across files | Astra high | First get a repro or a behavior check. |
-| Open-ended architecture or exploring competing designs | Fable high | Opus high if Fable is quota-limited. Astra high once implementation dominates. |
-| Profile, simplify or tune against a repeatable benchmark | Neon high | Give a baseline, invariants and stop condition. Verify speed and correctness separately. |
-| Math, algorithms, scientific analysis | Astra high | Try xhigh for a hard, bounded reasoning problem. |
-| Synthesize many documents or trace dependencies | Neon high | Astra high for reconciling calculations. Verify citations and totals. |
-| UI, SVG, 3D, game ports, audio or video work | Astra high | Medium for one targeted change. Check media access and inspect the result. |
-| Draft or edit for voice | Opus medium | Astra high for constraint-heavy writing or iterative revision. Supply a sample. |
-| Plan and split a multi-agent task | Fable high | Astra high for a technical plan with known constraints. Give each worker a distinct question and a completion check. |
-| Independent code review | Opus high | If Claude wrote it, use Astra medium. For broad architectural risk consider Fable high. |
+Codex uses Astra 6.3 and Sol 6.2. Claude uses Fable 5.2 and Opus, Sonnet and Haiku 5.5. Gemini 4 runs through Antigravity.
 
-## Effort and verification
+| Work | Codex | Claude | Gemini |
+|---|---|---|---|
+| Extract, classify, scan short logs | Sol low | **Haiku medium** | Hydrogen medium |
+| Repetitive patches with tests | **Sol medium** | Sonnet medium | Hydrogen high |
+| Bounded fix or small feature | Astra medium | **Opus medium** | Neon medium |
+| Routine tool use with a precise spec | Sol medium | Sonnet medium | **Hydrogen high** |
+| Intermittent failure with traces † | **Astra high** | Opus high | Neon high |
+| Migration or cross-service change | **Astra high** | Opus high | Neon high |
+| Explore architecture, challenge assumptions † | Astra high | **Fable high** | Neon high |
+| Plan and coordinate a long build † | Astra high | **Opus high** | Neon high |
+| Tune against a repeatable benchmark † | Astra high | Opus high | **Neon high** |
+| Trace dependencies or synthesize long inputs | Astra high | Opus high | **Neon high** |
+| Web research with citations † | **Astra medium** | Sonnet high | Neon high |
+| Spreadsheet models and formulas | **Astra high** | Fable high | Neon high |
+| Explore messy data and caveats | Astra high | Fable high | **Neon high** |
+| Math, algorithms, ML experiments | **Astra high** | Fable high | Neon high |
+| Explore visual directions or game mechanics † | Astra high | **Fable high** | Neon high |
+| Build UI, SVG, playable games, ports or coded animation | **Astra high** | Opus high | Neon high |
+| Edit a Blender scene with render feedback † | Astra high | **Opus high** | Neon high |
+| Cut footage for story and rhythm † | Astra high | **Fable high** | Neon high |
+| Personal voice or creative prose † | Astra high | **Opus medium** | Neon medium |
+| Technical writing with tight constraints † | **Astra medium** | Opus medium | Neon medium |
+| Independent code review † | Astra medium | **Opus high** | Neon high |
 
-- Step down to medium for a scoped change with fast tests. Step up to high if the change crosses services or a test exposes a missed constraint. Change approach if the same failure repeats.
-- Compare usage per verified result, including retries and tool charges. Parallel workers have separate context windows and consume their providers’ quotas. Keep returned findings concise. API prices alone do not predict plan usage.
-- Reserve xhigh or max for a specific unresolved question. Check the provider supports it. Persistent is a separate mode for measurable iterations with an explicit budget.
-- For reviews, ask for a location, impact and failing example. Verify findings before editing. Stop when the relevant checks pass and no substantiated issue remains.
+## Decide between candidates
 
-See [evidence.md](evidence.md) for provider-specific briefs, effort limits, model IDs and sources when needed. Reviewed 2026-12-12.
+- Prefer demonstrated results on similar work. For live iteration, minimize time to a verified result. For unattended work, favor reliability. For independent review, prefer fresh context and a different family when practical.
+- Safe retries with fast checks favor medium for bounded edits. Keep high when tracing many callers. Hard-to-detect mistakes or costly rework favor a stronger model up front. Get missing evidence before escalating. Reserve xhigh or max for a specific unresolved difficulty.
+- For close calls, substantial new work or a worker batch, run the offline, read-only `python3 scripts/quota.py` once from this directory. Check session, weekly and model caps together. Avoid exhausted pools. Ignore stale or missing readings. Conserve a pool when its remaining share trails the time left substantially. Among capable options, favor surplus resetting soon. Consider concurrent workers. Raise effort only for a task benefit. Never enable overage or substitute API credits.
+
+## When needed
+
+Both helpers work offline from any directory with absolute paths.
+
+- [Model notes](models.md) for effort changes, creative work, harness constraints and retries.
+- [Evidence](evidence.md) for sources, confidence, practitioner observations and local tests.
+- For numbers run `python3 scripts/bench.py frontier Astra Neon` or `python3 scripts/bench.py aa --pareto minutes`. [Lookup options](benchmarks/guide.md) include cost and individual tests. API costs do not predict subscription usage.

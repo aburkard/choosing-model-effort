@@ -1,19 +1,13 @@
 # choosing-model-effort
 
-An agent skill for picking the right model and reasoning effort level across **Claude** (Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5), **Gemini** (4 Neon, 4 Hydrogen, 4 Carbon, 3.6 Flash, 3.5 Flash-Lite), and **OpenAI** (GPT-6.3 Astra, GPT-6.2 Sol, GPT-6.1 Terra, GPT-6 Luna) — before launching sub-sessions or subagents, when escalating a stalled run, or when balancing speed, API cost, and subscription limits.
+A short task-to-model reference for Codex, Claude Code and Gemini through Antigravity. The [skill](SKILL.md) suggests one starting point and when to change it. [Evidence](evidence.md) holds model IDs, measured tradeoffs, competing results and sources. Last reviewed 12 December 2026.
 
-- `SKILL.md`: the skill itself — cross-provider pick table, per-provider ladders, briefing habits, and step-up/step-down rules.
-- `evidence.md`: graded benchmark data, pricing, effort curves, practitioner consensus, sources, and open questions.
+## Use
 
-GPT-6.3 Astra updated 2026-12-11, including fixed effort levels, Persistent mode and media workflows. Other families were last reviewed 2026-12-01. When a newer model wave ships, re-check `evidence.md` against current sources before trusting the picks.
+Select a model only when needed. An explicit request takes priority. The guide neither starts an agent nor changes the default provider. It does not require opening the research notes for routine tasks.
 
-## Install
+## Install and update
 
-Clone into your user skills directory (and optionally symlink for Codex):
+Keep one copy in a directory your agent reads. On a Mac running all three providers, this setup uses a real directory under `~/.gemini/config/skills/choosing-model-effort` and links to it from the Claude and Codex personal skill roots. Some Antigravity clients list external symlinks but refuse to read their targets. Verify with a fresh session after installation. Avoid adding duplicate skill roots.
 
-```bash
-git clone https://github.com/aburkard/choosing-model-effort.git ~/.claude/skills/choosing-model-effort
-ln -s ~/.claude/skills/choosing-model-effort ~/.agents/skills/choosing-model-effort
-```
-
-Works in Claude Code (`~/.claude/skills/`), Codex (`~/.agents/skills/`), and OpenCode (reads both and deduplicates by skill ID).
+When the model lineup changes, check live availability and supported settings, repeat representative tasks and refresh the evidence first. Keep older experiments in version history. Add a row only when it changes a decision.

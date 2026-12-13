@@ -5,7 +5,13 @@ description: Choose a model and reasoning effort across Codex, Claude and Gemini
 
 # Model and effort
 
-Honor explicit choices. If a requested option is unavailable, say so and wait for a new choice. Otherwise keep a capable current model when it has useful context. Switching can reduce cache reuse. For authorized workers, check the live options and tools, then specify model and effort where supported.
+Honor explicit choices. If unavailable, say so and wait for a new choice. Keep a capable current model with useful context. For authorized workers, check live options and tools, then specify model and effort where supported.
+
+## Subscription limits in T3
+
+For close calls, substantial new work or a batch of workers, run `python3 scripts/quota.py` once from this skill’s directory. Ignore stale or missing data.
+
+Check session, weekly and model caps together. Avoid exhausted pools. Conserve quota when its remaining fraction is well below the fraction of time left. Among comparably capable choices, favor ample quota resetting soon. With Codex at 10% for five days and Gemini at 90% until tomorrow, try Neon high for a well-tested migration. Raise effort only for a task-specific benefit. Never enable overage or substitute API credits.
 
 ## Quick picks
 

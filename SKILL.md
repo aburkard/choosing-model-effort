@@ -1,6 +1,6 @@
 ---
 name: choosing-model-effort
-description: Choose a model and reasoning effort across Codex, Claude and Gemini for a task, T3 worker, retry or quality, latency and subscription tradeoff.
+description: Choose a model and reasoning effort across Codex, Claude and Gemini for a task, worker, retry or quality, latency and subscription tradeoff.
 ---
 
 # Choose a model and effort
@@ -11,7 +11,7 @@ Honor requested settings. If unavailable, report that and wait for a new choice.
 
 Match the hardest part to verify. Prefer a specific task over a generic workflow. Start with **bold** or use a capable alternative. A † marks a judgment call with limited direct evidence. Efforts are recommendations even when the benchmark used a different setting.
 
-Codex uses Astra 6.3 and Sol 6.2. Claude uses Fable 5.2 and Opus, Sonnet and Haiku 5.5. Gemini 4 runs through Antigravity.
+Codex uses Astra 6.3 and Sol 6.2. Claude uses Fable 5.2 and Opus, Sonnet and Haiku 5.5. For Gemini use version 4. Confirm availability in your own client.
 
 | Work | Codex | Claude | Gemini |
 |---|---|---|---|
@@ -41,11 +41,11 @@ Codex uses Astra 6.3 and Sol 6.2. Claude uses Fable 5.2 and Opus, Sonnet and Hai
 
 - Prefer demonstrated results on similar work. For live iteration, minimize time to a verified result. For unattended work, favor reliability. For independent review, prefer fresh context and a different family when practical.
 - Safe retries with fast checks favor medium for bounded edits. Keep high when tracing many callers. Hard-to-detect mistakes or costly rework favor a stronger model up front. Get missing evidence before escalating. Reserve xhigh or max for a specific unresolved difficulty.
-- For close calls, substantial new work or a worker batch, run the offline, read-only `python3 scripts/quota.py` once from this directory. Check session, weekly and model caps together. Avoid exhausted pools. Ignore stale or missing readings. Conserve a pool when its remaining share trails the time left substantially. Among capable options, favor surplus resetting soon. Consider concurrent workers. Raise effort only for a task benefit. Never enable overage or substitute API credits.
+- For close calls, substantial new work or a worker batch, check available subscription limits once. In T3 run the offline, read-only `python3 scripts/quota.py` here. Else use native limits if exposed or skip this check. Check session, weekly and model caps together. Avoid exhausted pools. Ignore stale or missing readings. Conserve a pool when its remaining share trails the time left substantially. Among capable options, favor surplus resetting soon. Consider concurrent workers. Raise effort only for a task benefit. Never enable overage or substitute API credits.
 
 ## When needed
 
-Both helpers work offline from any directory with absolute paths.
+No particular client or script is required. For a new release, check the [catalog](benchmarks/releases.csv) and available evidence before promoting it. A listing alone does not change a pick.
 
 - [Model notes](models.md) for effort changes, creative work, harness constraints and retries.
 - [Evidence](evidence.md) for sources, confidence, practitioner observations and local tests.

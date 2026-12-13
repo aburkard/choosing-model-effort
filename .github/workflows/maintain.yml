@@ -1,0 +1,56 @@
+name: Maintain model guide
+on:
+  schedule:
+    - cron: '23 9 * * *'
+  workflow_dispatch:
+
+permissions: {}
+concurrency:
+  group: maintain-model-guide
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.repository == 'aburkard/choosing-model-effort' && github.ref == 'refs/heads/main' && github.event.repository.visibility == 'public'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check the installed snapshot
+        run: python3 -m unittest discover -s tests
+      - name: Detect releases and refresh due benchmarks
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            python3 scripts/maintain.py --full
+          else
+            python3 scripts/maintain.py
+          fi
+      - name: Verify the candidate and restrict publication
+        run: |
+          set -eu
+          python3 -m unittest discover -s tests
+          python3 scripts/bench.py aa --pareto minutes
+          python3 scripts/bench.py frontier --pareto usd
+          python3 scripts/bench.py cursor --pareto usd
+          git add -- benchmarks/{releases.csv,aa.csv,frontier.csv,cursor.csv,as-of.txt}
+          git diff --exit-code
+          test -z "$(git ls-files --others --exclude-standard)"
+          git diff --cached --check
+          git diff --cached --stat
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Refresh verified model catalog and benchmark snapshot'
+            echo 'PUBLISH=1' >> "$GITHUB_ENV"
+          fi
+      - name: Publish validated data to main without force
+        if: env.PUBLISH == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:refs/heads/main

@@ -22,18 +22,16 @@ AA subtests via `--metric` report percentages only. `terminal` is Terminal-Bench
 
 AA release tables supply the exact rows for [Astra and Sol](https://artificialanalysis.ai/models/comparisons/gpt-6-3-astra-vs-gpt-6-2-sol), [Opus and Neon](https://artificialanalysis.ai/models/comparisons/claude-opus-5-5-vs-gemini-4-neon), [Fable and Sonnet](https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-claude-sonnet-5-5), [Hydrogen and Haiku](https://artificialanalysis.ai/models/comparisons/gemini-4-hydrogen-vs-claude-haiku-5-5) and [Carbon](https://artificialanalysis.ai/models/comparisons/gemini-4-carbon-vs-gemini-4-neon).
 
-## Refresh after a release
+## Automatic updates
 
-1. Check live model IDs, plan access, tools and supported efforts. For a new release add an exact comparison slug and published model name to `PAIRS` in [refresh.py](../scripts/refresh.py). Never relabel old scores. If coverage is incomplete, keep the new option provisional in the notes. Use `CODING_ONLY` for releases missing from AA and `EXCLUDE` for missing coding boards. Remove those exceptions when coverage arrives. Add the source link here.
-2. Stage a new candidate outside the repo. The importer uses curl on the public pages. It rejects unexpected suite versions, missing models and malformed scores. If the layout or suite changes, inspect the source and adapt the parser. Keep incompatible datasets separate.
+The upstream [workflow](../.github/workflows/maintain.yml) runs [maintain.py](../scripts/maintain.py). [models.dev](https://models.dev/api.json) provides structured catalog metadata for native OpenAI, Anthropic and Google reasoning models with tool use. We track the initial shortlist plus eligible releases from 13 December 2026. Specialty endpoints and aliases may be omitted. A catalog entry is provisional. Match exact model names and effort labels before attributing results.
 
-```sh
-stage=$(mktemp -d)
-python3 scripts/refresh.py "$stage/candidate"
-for file in aa.csv cursor.csv frontier.csv as-of.txt; do
-  diff -u "benchmarks/$file" "$stage/candidate/$file"
-done
-```
+The job checks the public comparison pages above and attempts a new comparison against GPT-6.3 Astra for each new model. A new release can be missing from individual boards. The lookup reports only measured settings. The snapshot date is the last successful collection, not necessarily a new evaluation. Source availability, terms and redistribution rights are separate from this repository's code.
 
-3. Review changed scores, removed efforts, currencies, sample sizes, fallback settings and harnesses. Spot-check the winner, a middle setting and a low setting per suite on the linked pages. Only then replace the four snapshot files together. Run `python3 -B -m unittest discover -s tests` and both Pareto lookups.
-4. Revisit field reports and [local comparisons](../evals/replay.md). Update the dated [evidence](../evidence.md), model notes and short table only where decisions change. Recheck skill loading and fresh recommendations in the relevant harnesses. Keep old versions in Git.
+Unexpected methodology versions, lost measurements, large score or cost shifts and incomplete baseline coverage stop publication. A failed refresh leaves the last good commit available. The next run retries due work. No API credentials or personal quota files are required. Only data files are eligible for the workflow's write step.
+
+## Maintaining the importer
+
+For a new release with nonstandard naming, update the exact source mappings in [refresh.py](../scripts/refresh.py). Keep old comparisons separate from new suite versions. Use `CODING_ONLY` for missing AA coverage and `EXCLUDE` for missing coding boards. Check source terms and attribution before adding new sources. Test changes in a disposable checkout with `python3 scripts/maintain.py --full` and `python3 -B -m unittest discover -s tests`.
+
+For a recommendation change, check live support, compare matched settings and look for practitioner counterexamples. Use [local comparisons](../evals/replay.md) for disputed picks. Date new claims and keep superseded versions in Git.

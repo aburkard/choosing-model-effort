@@ -123,9 +123,10 @@ def checked(rows, expected):
     return result
 
 
-def fetch(url):
+def fetch(url, optional=False):
     return subprocess.check_output(["curl", "-q", "-fsSL", "--proto", "=https", "--max-time", "40",
-                                    "--retry", "1", url], encoding="utf-8")
+                                    "--retry", "0" if optional else "1", "--max-filesize", "25000000", url],
+                                   stderr=subprocess.DEVNULL if optional else None, encoding="utf-8")
 
 
 def main(destination):

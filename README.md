@@ -8,7 +8,7 @@ Select a model only when needed. An explicit request takes priority. The guide n
 
 ## Comparisons
 
-[Model notes](models.md) explain effort, access and retries. [Benchmark lookup](benchmarks/guide.md) covers the offline data and release refresh. [Local comparisons](evals/replay.md) describe repeatable checks on real workflows. Only load the relevant reference.
+See [the current Pareto comparisons](benchmarks/frontiers.md) without running any code. [Model notes](models.md) explain effort, access and retries. [Benchmark lookup](benchmarks/guide.md) covers the offline data and release refresh. [Local comparisons](evals/replay.md) describe repeatable checks on real workflows. Only load the relevant reference.
 
 ## Automatic maintenance
 

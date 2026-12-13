@@ -38,7 +38,7 @@ jobs:
           python3 scripts/bench.py aa --pareto minutes
           python3 scripts/bench.py frontier --pareto usd
           python3 scripts/bench.py cursor --pareto usd
-          git add -- benchmarks/{releases.csv,aa.csv,frontier.csv,cursor.csv,as-of.txt}
+          git add -- benchmarks/{frontiers.md,releases.csv,aa.csv,frontier.csv,cursor.csv,as-of.txt}
           git diff --exit-code
           test -z "$(git ls-files --others --exclude-standard)"
           git diff --cached --check

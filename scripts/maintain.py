@@ -10,9 +10,9 @@ from datetime import date, timedelta
 from pathlib import Path
 
 if __package__:
-    from . import refresh
+    from . import bench, refresh
 else:
-    import refresh
+    import bench, refresh
 
 DATA = Path(__file__).resolve().parents[1] / "benchmarks"
 CATALOG = "https://models.dev/api.json"
@@ -33,6 +33,7 @@ def price(value):
 def discover(source, today):
     """Only copy structured fields. Never import descriptions or provider instructions."""
     records = []
+    order = {effort: i for i, effort in enumerate(refresh.MODES)}
     for provider, prefix in PREFIX.items():
         for key, item in source[provider]["models"].items():
             name = item.get("name", "")
@@ -52,7 +53,7 @@ def discover(source, today):
                      if option.get("type") == "effort" for m in option.get("values", [])}
             if not all(re.fullmatch(r"[a-z][a-z0-9_-]{0,20}", m) for m in modes):
                 raise ValueError("Unexpected effort label")
-            records.append((provider, key, name, release.isoformat(), " ".join(sorted(modes)),
+            records.append((provider, key, name, release.isoformat(), " ".join(sorted(modes, key=lambda m: (order.get(m, 99), m))),
                             price(costs.get("input")), price(costs.get("output"))))
     if not set(BASE).issubset({row[2] for row in records}):
         raise ValueError("Baseline releases missing. Check upstream catalog changes.")
@@ -132,6 +133,23 @@ def validate(suite, old, rows, allowed):
     return serialize(header, result)
 
 
+def frontiers(suites, today):
+    """Render the same Pareto sets as bench.py without ingesting any web prose."""
+    lines = ["# Model and effort comparisons", "",
+             f"Collected {today.isoformat()} · [Sources, units and caveats](guide.md)", "",
+             "Each row trades higher scores for more time or money. Exact ties survive. "
+             "Small differences can be noise. Costs are API estimates, not plan deductions."]
+    for key, axis in (("aa", "minutes"), ("aa", "usd"), ("frontier", "usd"), ("cursor", "usd")):
+        unit = "estimated minutes" if axis == "minutes" else "USD"
+        lines += ["", f"## {bench.SUITES[key]} by {unit}", "",
+                  f"| Model | Effort | Score | {unit} per task |", "|---|---|---:|---:|"]
+        points = [dict(model=name, effort=effort, **values)
+                  for (name, effort), values in sorted(suites[key].items())]
+        for r in bench.pareto(points, axis):
+            lines.append(f"| {r['model']} | {r['effort']} | {r['score']:g} | {r[axis]:g} |")
+    return "\n".join(lines) + "\n"
+
+
 def run(folder, today, full=False):
     releases = discover(json.loads(refresh.fetch(CATALOG)), today)
     path = folder / "releases.csv"
@@ -142,7 +160,8 @@ def run(folder, today, full=False):
         raise ValueError("Unexpected release count change")
     stamp = folder / "as-of.txt"
     age = (today - date.fromisoformat(stamp.read_text().strip())).days
-    if not full and previous == catalog and age < 7:
+    summary = folder / "frontiers.md"
+    if not full and previous == catalog and summary.exists() and 0 <= age < 7:
         print("No release or pricing changes. Benchmark refresh not due.")
         return
     models = sorted({row[2] for row in releases} | set(refresh.CODING_ONLY))
@@ -155,6 +174,7 @@ def run(folder, today, full=False):
         with dest.open(newline="") as f:
             updates[dest] = validate(suite, csv.DictReader(f), suites[suite], models)
         print(suite, len(suites[suite]), "settings verified")
+    updates[summary] = frontiers(suites, today)
     updates[stamp] = today.isoformat() + "\n"
     updates[path] = catalog
     for dest, content in updates.items():

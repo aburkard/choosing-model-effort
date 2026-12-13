@@ -46,6 +46,13 @@ class AutomationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 m.validate("cursor", old, rows, ["M"])
 
+    def test_public_summary_matches_objective(self):
+        points = {("Faster", "medium"): dict(score=60, usd=2, minutes=1),
+                  ("Cheaper", "high"): dict(score=60, usd=1, minutes=2)}
+        page = m.frontiers({suite: points for suite in m.SUITES}, TODAY)
+        self.assertEqual(page.count("| Cheaper |"), 3)
+        self.assertEqual(page.count("| Faster |"), 1)
+
     def test_daily_noop_weekly_refresh_and_no_partial_writes(self):
         source = catalog()
         with tempfile.TemporaryDirectory() as tmp, patch.object(m.refresh, "fetch", return_value=json.dumps(source)), \
@@ -55,6 +62,7 @@ class AutomationTests(unittest.TestCase):
             (folder / "releases.csv").write_text(rows)
             stamp = folder / "as-of.txt"
             stamp.write_text(TODAY.isoformat())
+            (folder / "frontiers.md").touch()
             m.run(folder, TODAY + timedelta(days=6))
             fetch.assert_not_called()
             with self.assertRaises(ValueError):

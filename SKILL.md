@@ -49,4 +49,4 @@ No particular client or script is required. For a new release, check the [catalo
 
 - [Model notes](models.md) for effort changes, creative work, harness constraints and retries.
 - [Evidence](evidence.md) for sources, confidence, practitioner observations and local tests.
-- For numbers run `python3 scripts/bench.py frontier Astra Neon` or `python3 scripts/bench.py aa --pareto minutes`. [Lookup options](benchmarks/guide.md) include cost and individual tests. API costs do not predict subscription usage.
+- See [Pareto comparisons](benchmarks/frontiers.md) or run `python3 scripts/bench.py frontier Astra Neon` or `python3 scripts/bench.py aa --pareto minutes`. [Lookup options](benchmarks/guide.md) include cost and individual tests. API costs do not predict subscription usage.

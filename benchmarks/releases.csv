@@ -1,10 +1,10 @@
 provider,id,model,release,efforts,input_usd_per_m,output_usd_per_m
-anthropic,claude-fable-5-2,Claude Fable 5.2,2026-11-09,high low max medium xhigh,8,40
-anthropic,claude-haiku-5-5,Claude Haiku 5.5,2026-10-07,high low max medium xhigh,0.1,0.5
-anthropic,claude-opus-5-5,Claude Opus 5.5,2026-09-22,high low max medium xhigh,4,20
-anthropic,claude-sonnet-5-5,Claude Sonnet 5.5,2026-09-28,high low max medium xhigh,2,10
-google,gemini-4-carbon,Gemini 4 Carbon,2026-11-10,high low medium,4,20
-google,gemini-4-hydrogen,Gemini 4 Hydrogen,2026-11-12,high low medium xhigh,1.5,7.5
-google,gemini-4-neon,Gemini 4 Neon,2026-11-18,high low medium xhigh,3,15
-openai,gpt-6.2-sol,GPT-6.2 Sol,2026-11-17,high low max medium xhigh,2,10
-openai,gpt-6.3-astra,GPT-6.3 Astra,2026-12-11,high low max medium xhigh,8,40
+anthropic,claude-fable-5-2,Claude Fable 5.2,2026-11-09,low medium high xhigh max,8,40
+anthropic,claude-haiku-5-5,Claude Haiku 5.5,2026-10-07,low medium high xhigh max,0.1,0.5
+anthropic,claude-opus-5-5,Claude Opus 5.5,2026-09-22,low medium high xhigh max,4,20
+anthropic,claude-sonnet-5-5,Claude Sonnet 5.5,2026-09-28,low medium high xhigh max,2,10
+google,gemini-4-carbon,Gemini 4 Carbon,2026-11-10,low medium high,4,20
+google,gemini-4-hydrogen,Gemini 4 Hydrogen,2026-11-12,low medium high xhigh,1.5,7.5
+google,gemini-4-neon,Gemini 4 Neon,2026-11-18,low medium high xhigh,3,15
+openai,gpt-6.2-sol,GPT-6.2 Sol,2026-11-17,low medium high xhigh max,2,10
+openai,gpt-6.3-astra,GPT-6.3 Astra,2026-12-11,low medium high xhigh max,8,40

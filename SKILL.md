@@ -15,6 +15,8 @@ Choose for the part that decides success. Start with the closest row. A more clo
 
 Codex uses Astra 6.3 and Sol 6.2. Claude uses Fable 5.2 and Opus, Sonnet and Haiku 5.5. Neon, Carbon and Hydrogen are Gemini 4. [Gemini Helium](evidence.md#gemini-helium) high is provisional for quick edits with tests.
 
+**If the brief is vague**, distinguish freedom from missing facts. For an open direction, try **Fable high** † and compare two contrasting sketches. For unclear requirements, ownership or approval, try **Astra high** † to [trace constraints](evidence.md#ambiguous-work-and-evaluation). Check available evidence first. State reversible assumptions and test a small step. Ask only when a consequential decision remains open. Never infer permission from ambiguity. Check authorization and content before sending anything externally.
+
 ### Tools and workflows
 
 | Work | Start with | Why it fits | Alternatives |
@@ -29,7 +31,7 @@ Codex uses Astra 6.3 and Sol 6.2. Claude uses Fable 5.2 and Opus, Sonnet and Hai
 |---|---|---|---|
 | Bounded fix or small feature | **Opus medium** | Solved 93.1% of Anthropic’s offline SWE-bench Pro subset at medium. Favor this test when failures are easy to catch. | Astra medium, Neon medium |
 | Repetitive patches with tests | **Sol medium** | Sol medium outscored Astra medium on native FrontierCode. Tests make retries practical. | Sonnet medium, Hydrogen high |
-| Intermittent failure with traces † | **Astra high** | Trace state across services and test competing causes. | Opus high, Neon high |
+| Diagnose a failed workflow or intermittent bug † | **Astra high** | Find the first failing step in logs. Test competing causes before repeating an action. | Opus high, Neon high |
 | Migration or cross-service change | **Astra high** | Astra led Vals Code Migration. High is a judgment for changes spanning many callers. | Opus high, Neon high |
 | Explore architecture, challenge assumptions † | **Fable high** | Use Fable to develop competing designs from a loose brief. | Astra high, Neon high |
 | Plan and coordinate a long build † | **Opus high** | One developer favored Opus coordinating Astra. Check each milestone. | Astra high, Neon high |
@@ -47,17 +49,24 @@ Codex uses Astra 6.3 and Sol 6.2. Claude uses Fable 5.2 and Opus, Sonnet and Hai
 | Spreadsheet models and formulas | **Astra high** | Astra narrowly led Vals Excel Modeling. Effort is a judgment. Recalculate with changed inputs. | Fable high, Neon high |
 | Interactive SQL analysis and charts | **Helium high** | Tied Neon and Hydrogen on Plotly’s exam with the fastest median of the three. Tested at provider defaults. | Hydrogen high for cost, Neon high |
 | Synthesize messy data across many sources † | **Neon high** | Try for scattered evidence. Check missing data, coverage and seasonality. | Astra high, Fable high |
+| Compare agent outputs or audit a batch † | **Opus high** | Use an independent critic for Astra outputs. [Calibrate the rubric](evidence.md#ambiguous-work-and-evaluation) on known cases. | Astra high for Claude outputs |
 | Math, algorithms, ML experiments † | **Astra high** | Led the tracked high settings on Terminal-Bench-Science. Rerun the experiment. | Fable high, Neon high |
 
 ### Design, media and writing
 
+These picks are for the agent using the tools. Check that it can inspect the source and verify the output. For mixed briefs, [choose by stage](models.md#creative-decisions).
+
 | Work | Start with | Why it fits | Alternatives |
 |---|---|---|---|
-| Explore visual directions or game mechanics † | **Fable high** | Early testers liked Fable for expanding loose briefs. Judge actual concepts. | Astra high, Neon high |
+| Explore game mechanics, film treatments or visual directions † | **Fable high** | Extrapolated from loose briefs. Compare two concepts before building. | Astra high, Neon high |
 | Build UI or match a mockup | **Astra high** | Astra max led Arena WebDev overall and with references. Compare renders before escalating. | Opus high, Neon high |
-| SVG, playable games, ports or coded animation | **Astra high** | Early demos showed playable scenes and engine ports. Check controls and frame timing. | Opus high, Neon high |
-| Edit a Blender scene with render feedback † | **Opus high** | Opus did well on a small modeling subset. Inspect a render for camera and lighting errors. | Astra high, Neon high |
-| Cut footage for story and rhythm † | **Fable high** | Matt Shumer preferred Fable’s cuts. Compare short edits of the same footage. | Astra high, Neon high |
+| Playable prototype, engine port, SVG or coded motion graphics | **Astra high** | Strong games and motion graphics replication at max. Check input and frame timing. | Opus high, Neon high |
+| Edit meshes, UVs or rigs † | **Astra high** | An older Astra did well on a few related tasks. Reopen the asset and test deformation. | Opus high for scene construction |
+| Compose and render a Blender shot † | **Astra high** | Led a small render vote at xhigh. Check camera, lighting and motion in the render. | Fable high |
+| Locate events in footage † | **Neon high** or **Astra high** | Both scored poorly on event extraction. Require track access and verify timestamps. | Any model with access to all required tracks |
+| Plan story beats and rhythm † | **Fable high** | Matt Shumer preferred its cuts. Compare a short sequence. | Astra high |
+| Edit a short film in an app | **Astra high** | Astra max outscored Neon in editing apps. Inspect the export with sound. | Fable high |
+| Tighten a recorded interview † | **Neon high** | Neon xhigh beat Astra max on interview cuts. Neon also helped judge. Check meaning across splices. | Astra high |
 | Match someone’s voice † | **Opus medium** | Compare a paragraph with the author’s sample before scaling up. | Astra high, Neon medium |
 | Open-ended creative prose | **Carbon high** | Led Arena’s reader vote. Its rank range overlaps Astra max’s. | Astra max, Fable max |
 | Short fiction with strict constraints | **Astra high** | Led Mazur’s matched briefs with model judges. Check the voice with a reader. | Fable high, Opus high |

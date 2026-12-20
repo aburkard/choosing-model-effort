@@ -30,12 +30,20 @@ Observed worker IDs include `gpt-6.3-astra`, `gpt-6.2-sol`, `claude-fable-5-2`, 
 
 ## Creative decisions
 
-Distinguish the brief, the implementation and the result. These are alternatives for a given stage, not a recipe to launch several workers.
+Choose for the hardest unresolved part. These are alternatives, with no need to launch multiple workers. An agent’s editing results say little about which image, video or audio generator to use.
 
-- **Games** — Fable for unexplored mechanics, Opus for coordinating a multi-step build, Astra for a playable prototype or engine port. Test controls, frame pacing and whether the loop is worth repeating. A polished screenshot misses all three.
-- **Blender** — For iterative scene work, start with Opus if it has a good local track record. Astra is a strong candidate for scripted geometry, cameras and transforms. Require access to actual renders before relying on visual feedback. Compare the same camera and frame, including orientation and occlusion.
-- **Music and video** — Fable for story or shot selection. Astra for coded animation, technical assembly and sync when it can inspect the source. Check beats against timestamps and preview a short rendered section with sound. Native audio support in an API doesn't guarantee the worker can hear the file.
-- **UI and prose** — For originality, use a reference and ask for distinct concepts. For a tight spec choose on fidelity. Compare one screen at target size or a paragraph against the author's voice before paying for a long revision.
+| Decision | Starting point | Smallest useful check |
+|---|---|---|
+| Is a game fun? | Fable high for competing mechanics. Astra high to implement a playable loop. Opus high for integration across a long build. | Play through a choice, failure and restart. Check input lag and frame pacing separately from replay appeal. |
+| What should a film feel like? | Fable high for treatments, scene beats and shot lists. For a script with many fixed plot constraints, try Astra high. | Compare two versions of one scene. Check character intent, screen direction and continuity. |
+| Will the edit work? | Astra high for a finished sequence in an editor, Neon high for interview cuts. Prefer a route that can open the project and inspect the export. | Replay the cut with handles on both sides. Check dialogue, eyelines, sync and dropped frames. |
+| What happens when? | Astra high or Neon high with access to the required tracks. A transcript alone cannot verify visible action or sound. | Seek to each claimed time. Distinguish what is seen, heard and inferred. |
+| Is the 3D asset usable? | Try Astra high for mesh edits, rigging or animation. The closest topology and rigging tests used an older Astra. Compare Opus high for building a scene from parts. | Reopen the file. Check topology, UVs and deformation at extreme poses. |
+| Does the render read? | Astra high for staging, lighting and camera. Try xhigh for a stubborn reference mismatch. | Compare a frame at the same lens and pose. Check roll, shadows and occlusion, then scrub for flicker or sliding. |
+| Does the sound fit? | Astra high for assembly from known cues. For scoring, sound design or mix quality, favor listening access and a short audition. No clear winner. | Listen across a transition. Check beat alignment, clipping and speech clarity separately from mood. |
+| Does the writing land? | Carbon high for free prose, Astra high for interlocking constraints, Opus medium for a supplied voice. | Blind-read a paragraph against the reference. Score required facts and style separately. |
+
+For a loose brief, vary one important choice in the sample. For example, try revealing a threat before or after the protagonist sees it. Carry the preferred decision into the build. [Evidence and limits](evidence.md#games-blender-and-sound).
 
 ## Retry and cost
 

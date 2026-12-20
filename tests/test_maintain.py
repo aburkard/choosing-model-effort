@@ -50,14 +50,15 @@ class AutomationTests(unittest.TestCase):
         points = {("Faster", "medium"): dict(score=60, usd=2, minutes=1),
                   ("Cheaper", "high"): dict(score=60, usd=1, minutes=2)}
         page = m.frontiers({suite: points for suite in m.SUITES}, TODAY)
-        standard, api = page.split("<details>")
-        time, coding = standard.split("## FrontierCode")
-        self.assertIn("| Faster |", time)
+        self.assertNotIn("<details>", page)
+        time, rest = page.split(f"## {m.bench.SUITES['aa']} by USD")
+        self.assertIn("| Faster | medium | 60 | 2 | 1 |", time)
+        self.assertIn("| Cheaper | high | 60 | 1 | 2 |", rest)
         self.assertNotIn("| Cheaper |", time)
-        self.assertEqual(coding.count("| Cheaper | — | 60 |"), 2)
-        self.assertEqual(coding.count("| Faster | 60 | — |"), 2)
-        self.assertEqual(api.count("| Cheaper |"), 3)
-        self.assertNotIn("| Faster |", api)
+        self.assertEqual(rest.count("| Cheaper | — | 60 |"), 2)
+        self.assertEqual(rest.count("| Faster | 60 | — |"), 2)
+        self.assertEqual(rest.count("| Cheaper | high | 60 | 1 |"), 3)
+        self.assertNotIn("| Faster | medium |", rest)
 
     def test_preserve_subtests_without_inventing_totals(self):
         values = dict.fromkeys(m.refresh.COLUMNS)

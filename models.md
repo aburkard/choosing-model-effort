@@ -4,7 +4,7 @@ Use this when a choice is close. These are starting judgments. Check the exact v
 
 ## Fit the harness first
 
-Observed worker IDs include `gpt-6.3-astra`, `gpt-6.2-sol`, `claude-fable-5-2`, `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5`, `gemini-4-neon`, `gemini-4-hydrogen` and `gemini-4-carbon`. In T3 pass effort separately.
+Observed worker IDs include `gpt-6.3-astra`, `gpt-6.2-sol`, `claude-fable-5-2`, `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5`, `gemini-4-neon`, `gemini-4-hydrogen`, `gemini-4-carbon` and `gemini-helium`. In T3 pass effort separately.
 
 - T3's observed worker options are `reasoningEffort` for Codex, `effort` for Claude Code and `thought_level` for Antigravity. Select the provider instance as well as the model. Opus through Antigravity may have a different ceiling, tool set and quota pool from native Claude.
 - For research, check retrieval on one representative source. Prefer the route that can open and cite the actual material. With equivalent access, try Neon for large citation sets and Astra for targeted follow-ups. Search summaries alone cannot verify a quote. In local tests Codex could access some public Reddit replies that other tools missed. Recheck access as providers change.
@@ -21,9 +21,10 @@ Observed worker IDs include `gpt-6.3-astra`, `gpt-6.2-sol`, `claude-fable-5-2`, 
 | Fable 5.2 | Medium for constrained ideation | High for independent design, xhigh for a difficult architecture with a way to judge proposals | Max has mixed returns. Check both Fable and shared allowance. |
 | Sonnet 5.5 | Medium for precise, bounded specs | High for branching tool workflows | If it needs repeated supervision, compare Opus medium before raising effort again. |
 | Haiku 5.5 | Low for a short, deterministic transform | Medium when tools or multiple instructions matter | Upgrade the model if it skips validation or drops instructions. |
-| Neon 4 | Medium for bounded synthesis or edits | High for scattered evidence, optimization loops or many callers | Trial xhigh only on a concrete gap. FrontierCode and CursorBench disagree on its value. |
+| Neon 4 | Medium for bounded synthesis or edits | High for scattered evidence, optimization loops or many callers | Try xhigh for repeatable multi-app workflows. FrontierCode and CursorBench disagree on coding gains. |
 | Hydrogen 4 | Medium for repeatable extraction | High for tool-heavy execution | For difficult cross-file reasoning compare Neon before xhigh. |
-| Carbon 4 | No default assignment | Trial high for a terminal task with a local baseline | Its AA terminal score is competitive but general speed and coding results give little reason for routine use. |
+| Carbon 4 | Trial a short passage first | High for open-ended prose in Arena’s preference test | For a constrained story, compare Astra high. |
+| Helium | High for interactive SQL, supervised workflows and quick edits with tests | Try xhigh for higher reliability | For repeated multi-app work, compare Neon xhigh. |
 
 [Persistent](https://developers.openai.com/api/docs/guides/persistent-reasoning) is for sustained measurable work with a budget and stop condition. T3 listing Ultra or [Ultrathink](https://code.claude.com/docs/en/model-config#use-ultrathink-for-one-off-deep-reasoning) does not make them equivalent across harnesses. Verify effective behavior before use. No routine promotion without matched evidence.
 
@@ -31,7 +32,7 @@ Observed worker IDs include `gpt-6.3-astra`, `gpt-6.2-sol`, `claude-fable-5-2`, 
 
 Distinguish the brief, the implementation and the result. These are alternatives for a given stage, not a recipe to launch several workers.
 
-- **Games** — Fable for unexplored mechanics, Opus for keeping a multi-step build coherent, Astra for a playable prototype or engine port. Test controls, frame pacing and whether the loop is worth repeating. A polished screenshot misses all three.
+- **Games** — Fable for unexplored mechanics, Opus for coordinating a multi-step build, Astra for a playable prototype or engine port. Test controls, frame pacing and whether the loop is worth repeating. A polished screenshot misses all three.
 - **Blender** — For iterative scene work, start with Opus if it has a good local track record. Astra is a strong candidate for scripted geometry, cameras and transforms. Require access to actual renders before relying on visual feedback. Compare the same camera and frame, including orientation and occlusion.
 - **Music and video** — Fable for story or shot selection. Astra for coded animation, technical assembly and sync when it can inspect the source. Check beats against timestamps and preview a short rendered section with sound. Native audio support in an API doesn't guarantee the worker can hear the file.
 - **UI and prose** — For originality, use a reference and ask for distinct concepts. For a tight spec choose on fidelity. Compare one screen at target size or a paragraph against the author's voice before paying for a long revision.

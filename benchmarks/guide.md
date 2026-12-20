@@ -3,6 +3,7 @@
 Run from the skill directory. No network calls during selection. The snapshot date appears in each result. Use a model name or several names as filters. The default output lists measured efforts for those models.
 
 ```sh
+python3 scripts/bench.py aa Astra Sol --pareto usd
 python3 scripts/bench.py aa Astra Sol --pareto minutes
 python3 scripts/bench.py frontier Neon Opus Fable --effort high --effort xhigh
 python3 scripts/bench.py cursor Helium Hydrogen
@@ -11,11 +12,11 @@ python3 scripts/bench.py aa --metric tools --effort high
 
 For metered plans, compare task quality and time through verification. Check each pool against its own reset window. To estimate how many jobs fit, use [controlled local runs](../evals/replay.md#learn-from-local-results) on the same plan and harness. FrontierCode and CursorBench report scores here without comparable task times.
 
-For API budgets, add `--usd` to show cost per task or `--pareto usd` to filter by it. Pareto filtering keeps a setting if no other included setting is at least as good on both axes and strictly better on one. Exact ties survive. It uses the displayed scores, which can be rounded. Small differences may be noise. Choose the suite and shortlist first. A lower price per token can still cost more per completed task. An omitted setting is unmeasured here, never a zero.
+Compare quality against cost per task with `--pareto usd` and against estimated time with `--pareto minutes` on AA. Ordinary lookups show cost by default. Pareto filtering keeps a setting if no other included setting is at least as good on both axes and strictly better on one. Exact ties survive. It uses the displayed scores, which can be rounded. Small differences may be noise. Choose the suite and shortlist first. A lower price per token can still cost more per completed task. An omitted setting is unmeasured here, never a zero.
 
 | Snapshot | Interpretation |
 |---|---|
-| [aa.csv](aa.csv) | [Artificial Analysis v5.1](https://artificialanalysis.ai/methodology/intelligence-benchmarking) broad index in points. USD is weighted estimated API cost per task. [Minutes](https://artificialanalysis.ai/providers/openai) are estimated from output volume and end-to-end speed. Neither predicts a particular T3 job. Claude entries use AA's default fallback conditions. |
+| [aa.csv](aa.csv) | [Artificial Analysis v5.1](https://artificialanalysis.ai/methodology/intelligence-benchmarking) broad index in points. [Cost per task](https://artificialanalysis.ai/models/comparisons/gpt-6-3-astra-vs-gpt-6-2-sol) accounts for input, cache reads and writes, reasoning and answer tokens at API rates. AA averages the cost per task within each evaluation and applies the index weights. [Minutes](https://artificialanalysis.ai/providers/openai) are estimated from output volume and end-to-end speed. Neither predicts a particular T3 job. Claude entries use AA's default fallback conditions. |
 | [frontier.csv](frontier.csv) | [Cognition FrontierCode 2.0](https://cognition.com/frontiercode), 132 repository tasks. Weighted rubric score in percent with blocking failures scored zero, mean rollout USD. Uses each provider's harness. |
 | [cursor.csv](cursor.csv) | [CursorBench 4.1](https://cursor.com/evals), score percent and cost per task inside Cursor. Useful for ambiguous coding requests. A worker in another harness can behave differently. |
 

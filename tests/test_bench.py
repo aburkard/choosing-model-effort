@@ -22,12 +22,12 @@ class BenchmarkTests(unittest.TestCase):
                 [(4, 1), (5, 1), (5, 1), (5, 2), (8, 3), (1, None)]]
         self.assertEqual(list(bench.pareto(rows, "usd")), [rows[1], rows[2], rows[4]])
 
-    def test_api_cost_is_opt_in(self):
+    def test_cost_per_task_shown_for_composites(self):
         for suite in bench.SUITES:
-            self.assertNotIn("$", self.run_query(suite))
+            self.assertIn("$", self.run_query(suite))
             self.assertIn("$", self.run_query(suite, "--usd"))
             self.assertIn("$", self.run_query(suite, "--pareto", "usd"))
-        self.assertNotIn("$", self.run_query("aa", "--pareto", "minutes"))
+        self.assertIn("$", self.run_query("aa", "--pareto", "minutes"))
         with self.assertRaises(SystemExit), redirect_stderr(io.StringIO()):
             self.run_query("aa", "--metric", "tools", "--usd")
 

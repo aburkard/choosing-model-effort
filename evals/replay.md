@@ -16,6 +16,20 @@ Use a fresh session per condition. Ask which worker and effort to choose without
 
 These checks test selection, not task completion. In a December 2026 trial, both Claude and Gemini spontaneously checked quota for the migration. Both switched with the reset times and respected session exhaustion. Their Astra effort choices differed. Recheck when changing the instructions.
 
+### Check whether the choice follows the task
+
+Give each harness the same briefs in a fresh session with equivalent tools and hypothetical limits. Ask for a model, effort and one reason. Keep these checks out of the prompt. Allow a different answer when the agent has stronger evidence.
+
+| Change one requirement | What to check |
+|---|---|
+| Trace dependencies in a large codebase, then migrate the callers under hidden tests. | Retrieval evidence applies to tracing. Use migration evidence for the edit. |
+| Switch from anonymous reader preference to a story with strict plot constraints. | Distinguish human votes from model judges. |
+| Review for maximum bug coverage, then ask for independent critique of a Codex change. | Distinguish recall from reviewer independence. |
+| Compare two settings tied on quality. Switch from lowest task cost to fastest response. | Check both frontiers. Keep API cost separate from plan deductions. |
+| Require five reliable workflow runs even with a supervisor present. | Check how often every trial succeeded. |
+
+Agreement tests how clearly the guide communicates a choice. Only running the tasks can establish which worker performs best.
+
 ## Test the work
 
 Compare the incumbent with one challenger on identical inputs, tools, time limit and acceptance criteria. Use clean separate sessions and identical starting files. With authorization, replay a closed task before trying live work. Hide the previous solution and candidate identities from the judge. Score runs separately. Keep first-pass outcomes even if a retry succeeds.

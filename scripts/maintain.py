@@ -137,18 +137,26 @@ def frontiers(suites, today):
     """Render the same Pareto sets as bench.py without ingesting any web prose."""
     lines = ["# Model and effort comparisons", "",
              f"Collected {today.isoformat()} · [Sources, units and caveats](guide.md)", "",
-             "Compare scores within a suite. For subscriptions, check the remaining allowance "
-             "and time to reset in your client. These benchmarks cannot measure plan usage."]
+             "Shortlist models for the task first. Each frontier keeps the highest scores "
+             "for a given time or cost within a suite. USD per task reflects API usage. "
+             "Check subscription allowance separately."]
 
     def add_frontier(key, axis):
         unit = "estimated minutes" if axis == "minutes" else "USD"
+        timing = " Estimated min/task |" if key == "aa" else ""
         lines.extend(["", f"## {bench.SUITES[key]} by {unit}", "",
-                      f"| Model | Effort | Score | {unit} per task |", "|---|---|---:|---:|"])
+                      "| Model | Effort | Score | USD/task |" + timing,
+                      "|---|---|---:|---:|" + ("---:|" if timing else "")])
         points = [dict(model=name, effort=effort, **values)
                   for (name, effort), values in sorted(suites[key].items())]
         for r in bench.pareto(points, axis):
-            lines.append(f"| {r['model']} | {r['effort']} | {r['score']:g} | {r[axis]:g} |")
+            row = f"| {r['model']} | {r['effort']} | {r['score']:g} | {r['usd']:g} |"
+            if timing:
+                row += f" {r['minutes']:g} |" if r["minutes"] is not None else " — |"
+            lines.append(row)
+
     add_frontier("aa", "minutes")
+    add_frontier("aa", "usd")
     for key in ("frontier", "cursor"):
         rows = suites[key]
         efforts = [e for e in refresh.MODES if any(e == effort for _, effort in rows)]
@@ -157,10 +165,7 @@ def frontiers(suites, today):
         for model in sorted({name for name, _ in rows}):
             scores = [f"{rows[model, e]['score']:g}" if (model, e) in rows else "—" for e in efforts]
             lines.append(f"| {model} | " + " | ".join(scores) + " |")
-    lines.extend(["", "<details>", "<summary>API cost frontiers</summary>", ""])
-    for key in SUITES:
         add_frontier(key, "usd")
-    lines.extend(["", "</details>"])
     return "\n".join(lines) + "\n"
 
 

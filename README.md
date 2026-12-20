@@ -1,6 +1,6 @@
 # choosing-model-effort
 
-A short task-to-model reference for Codex, Claude Code and Gemini. Works as plain Markdown or an agent skill. No T3 account, API key, background service or installation scripts required. The [skill](SKILL.md) suggests one starting point and when to change it. [Evidence](evidence.md) holds measured tradeoffs, competing results and sources. Reviewed 20 December 2026.
+A short task-to-model reference for Codex, Claude Code and Gemini. Works as plain Markdown or an agent skill. No T3 account, API key, background service or installation scripts required. The [skill](SKILL.md) explains which model fits the task, how much reasoning to use and when to switch. [Evidence](evidence.md) holds measured tradeoffs, competing results and sources. Reviewed 20 December 2026.
 
 ## Use
 
@@ -8,7 +8,7 @@ Select a model only when needed. An explicit request takes priority. The guide n
 
 ## Comparisons
 
-See [scores by effort and the time frontier](benchmarks/frontiers.md) without running any code. [Model notes](models.md) explain effort, access and retries. [Benchmark lookup](benchmarks/guide.md) covers the offline data and release refresh. [Local comparisons](evals/replay.md) describe repeatable checks on real workflows. Only load the relevant reference.
+See [task scores and Pareto comparisons](benchmarks/frontiers.md) without running any code. [Model notes](models.md) explain effort, access and retries. [Benchmark lookup](benchmarks/guide.md) covers the offline data and release refresh. [Local comparisons](evals/replay.md) describe repeatable checks on real workflows. Only load the relevant reference.
 
 ## Automatic maintenance
 

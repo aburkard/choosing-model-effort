@@ -42,7 +42,7 @@ def main():
     parser.add_argument("models", nargs="*", help="model substrings, e.g. Astra Neon")
     parser.add_argument("--metric", choices=TASKS, help="AA subtest, without composite costs")
     parser.add_argument("--pareto", choices=["minutes", "usd"], help="best score for the given resource")
-    parser.add_argument("--usd", action="store_true", help="show estimated API dollars per task")
+    parser.add_argument("--usd", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument("--effort", action="append", help="repeat to include multiple settings")
     opts = parser.parse_intermixed_args()
     if opts.suite != "aa" and (opts.metric or opts.pareto == "minutes"):
@@ -61,7 +61,7 @@ def main():
         parser.error("no matching points")
     title = "AA " + TASKS[opts.metric] + " %" if opts.metric else SUITES[opts.suite]
     print((DATA / "as-of.txt").read_text().strip(), title, "· published settings only")
-    show_price = opts.usd or opts.pareto == "usd"
+    show_price = not opts.metric
     if show_price:
         print("API USD/task · subscription usage unknown")
     if not opts.metric and opts.suite == "aa":

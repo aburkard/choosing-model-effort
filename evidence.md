@@ -62,6 +62,18 @@ For a batch, verify objective requirements with code where possible. Blind the r
 | [AutosheetBench](https://autosheet.com/blog/gemini-4-neon-is-pretty-good-at-excel) | Same Excel add-in, 187 tasks. Opus medium 97.3%, Neon high 96.3%. Native Claude in Excel with Opus high scored 91.4%. | Vendor test. The difference across harnesses and settings exceeds the first two models' gap. |
 | [Plotly DataAnalyticsBench, 18 December 2026](https://plotly.com/blog/gemini-helium-vs-gemini-4-neon/) | Helium, Hydrogen and Neon each solved 43/43. Median seconds per question were 24, 32 and 46. API costs per full run were $8.53, $6.36 and $17.03 respectively. | SQL and charts in Plotly Studio at provider defaults. Try Helium for speed or Hydrogen for cost. One warehouse with a ceiling effect gives little evidence about combining disparate sources. |
 
+## Media support
+
+Checked 20 December 2026. These sources describe model inputs and tools. Subscription clients and delegated workers can expose fewer options.
+
+- **OpenAI.** [Astra 6.3](https://developers.openai.com/api/docs/models/gpt-6.3-astra) accepts audio directly. Its [video reader](https://developers.openai.com/api/docs/guides/tools-video-understanding) lets the model request frames and sound by time range. A read can return just one track even when both were requested. [Codex video access](https://help.openai.com/en/articles/20001708-analyze-uploaded-videos-with-video-understanding) varies by plan, workspace and client. [Sol 6.2](https://developers.openai.com/api/docs/models/gpt-6.2-sol) lists audio and video as unsupported.
+- **Google.** [Neon](https://aistudio.google.com/docs/models/gemini-4-neon), [Carbon](https://aistudio.google.com/docs/models/gemini-4-carbon), [Hydrogen](https://aistudio.google.com/docs/models/gemini-4-hydrogen) and [Helium](https://aistudio.google.com/docs/models/gemini-helium) list video and audio inputs. [Google’s video guide](https://docs.cloud.google.com/gemini/platform/models/capabilities/video-understanding) gives a default of 1 fps for standard sampling and allows up to 24 fps. One fps can miss brief events and even 24 fps skips frames in 30 or 60 fps footage. [Antigravity’s SDK](https://antigravity.google/docs/sdk/streaming/) accepts media attachments. Check [CLI support](https://antigravity.google/docs/changelog/?tab=cli) separately.
+- **Anthropic.** The [Claude model overview](https://platform.claude.com/docs/en/models/overview) documents text and image input across the current lineup. [Claude Code dictation](https://code.claude.com/docs/en/voice-dictation) transcribes speech before the model sees the prompt.
+
+**Gemini sampling.** [All four models](https://aistudio.google.com/docs/video-understanding) support agentic processing, which starts with the transcript and can load selected scenes. Helium defaults to automatic selection by duration and the others to static sampling. Confirm the active mode. For precise control where available, choose static mode and set a short interval, frame rate and required tracks.
+
+**Quick check.** Put a four-frame colored marker entirely between whole seconds in a synthetic 24 fps clip. Start a beep on its first frame. Ask for the color and timing without giving them away. Compare 1 fps with a dense read. Verify both onsets against decoded timestamps.
+
 ## Games, Blender and sound
 
 Checked 20 December 2026. Live boards move and often omit effort. Compare within each test. Suggested high effort is judgment unless measured at high.

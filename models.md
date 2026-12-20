@@ -28,6 +28,23 @@ Observed worker IDs include `gpt-6.3-astra`, `gpt-6.2-sol`, `claude-fable-5-2`, 
 
 [Persistent](https://developers.openai.com/api/docs/guides/persistent-reasoning) is for sustained measurable work with a budget and stop condition. T3 listing Ultra or [Ultrathink](https://code.claude.com/docs/en/model-config#use-ultrathink-for-one-off-deep-reasoning) does not make them equivalent across harnesses. Verify effective behavior before use. No routine promotion without matched evidence.
 
+## Media inputs
+
+Check the model **and** the current app, worker and tools. These are [documented input capabilities](evidence.md#media-support), checked 20 December 2026. All listed models accept text and images. Audio means the model can hear the signal. A transcript preserves words but loses vocal delivery and background sound.
+
+| Model | Video input | Audio input | What to check |
+|---|---|---|---|
+| Gemini 4 Neon, Carbon, Hydrogen and Gemini Helium | Native video, sampled | Native | Check whether the file viewer or attachment route accepts video. Verify time range, sampling rate and audio layer. |
+| GPT-6.3 Astra | Native video tool requests timed frames and audio | Native | Look for a video reader in the active Codex session. Check which tracks arrived, even if the response includes timestamps. |
+| GPT-6.2 Sol | No | No | Extract stills for composition or supply a transcript for wording. |
+| Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5 | No documented native input | No documented native input | Can operate editors and reason over images, transcripts or measurements. Dictation supplies text. |
+
+**“Does this flow naturally?”** Start with a short section including both sides of a cut. Opening a player does not mean the worker saw playback. With sampled video, describe observed changes, name the intervals and tracks inspected and flag gaps. Recheck fast action at higher sampling rates. Leave the overall flow verdict to someone watching at normal speed with sound when relevant. With only stills or a transcript, limit feedback to composition or wording. Distinguish a silent source from missing audio access.
+
+**“Is it in sync?”** Compare decoded frame timestamps and waveform onsets on the same timeline. Report the offset and precision. A model’s estimate by ear can be off even when it gets both tracks.
+
+Check the returned media itself. Metadata, editor control and successful uploads alone are insufficient. Keep private media on approved routes. A file reader can upload local files. Preserve offline constraints and existing billing.
+
 ## Creative decisions
 
 Choose for the hardest unresolved part. These are alternatives, with no need to launch multiple workers. An agent’s editing results say little about which image, video or audio generator to use.
@@ -36,7 +53,7 @@ Choose for the hardest unresolved part. These are alternatives, with no need to 
 |---|---|---|
 | Is a game fun? | Fable high for competing mechanics. Astra high to implement a playable loop. Opus high for integration across a long build. | Play through a choice, failure and restart. Check input lag and frame pacing separately from replay appeal. |
 | What should a film feel like? | Fable high for treatments, scene beats and shot lists. For a script with many fixed plot constraints, try Astra high. | Compare two versions of one scene. Check character intent, screen direction and continuity. |
-| Will the edit work? | Astra high for a finished sequence in an editor, Neon high for interview cuts. Prefer a route that can open the project and inspect the export. | Replay the cut with handles on both sides. Check dialogue, eyelines, sync and dropped frames. |
+| Will the edit work? | Astra high for a finished sequence in an editor, Neon high for interview cuts. Check project access and [export review](#media-inputs) separately. | Replay the cut with handles on both sides. Check dialogue, eyelines, sync and dropped frames. |
 | What happens when? | Astra high or Neon high with access to the required tracks. A transcript alone cannot verify visible action or sound. | Seek to each claimed time. Distinguish what is seen, heard and inferred. |
 | Is the 3D asset usable? | Try Astra high for mesh edits, rigging or animation. The closest topology and rigging tests used an older Astra. Compare Opus high for building a scene from parts. | Reopen the file. Check topology, UVs and deformation at extreme poses. |
 | Does the render read? | Astra high for staging, lighting and camera. Try xhigh for a stubborn reference mismatch. | Compare a frame at the same lens and pose. Check roll, shadows and occlusion, then scrub for flicker or sliding. |

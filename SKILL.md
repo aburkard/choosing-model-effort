@@ -54,7 +54,7 @@ Codex uses Astra 6.3 and Sol 6.2. Claude uses Fable 5.2 and Opus, Sonnet and Hai
 
 ### Design, media and writing
 
-These picks are for the agent using the tools. Check that it can inspect the source and verify the output. For mixed briefs, [choose by stage](models.md#creative-decisions).
+**Check [media inputs](models.md#media-inputs) before choosing.** The listed Gemini models accept video and audio. Astra accepts audio and uses a video tool. Sol and Claude can use extracted stills, transcripts or measurements. Verify what the active worker actually receives. Isolated stills and transcripts cannot establish natural flow, delivery or sync. If the required input is missing, narrow the verdict or use another authorized route. For mixed briefs, [choose by stage](models.md#creative-decisions).
 
 | Work | Start with | Why it fits | Alternatives |
 |---|---|---|---|
@@ -63,11 +63,12 @@ These picks are for the agent using the tools. Check that it can inspect the sou
 | Playable prototype, engine port, SVG or coded motion graphics | **Astra high** | Strong games and motion graphics replication at max. Check input and frame timing. | Opus high, Neon high |
 | Edit meshes, UVs or rigs † | **Astra high** | An older Astra did well on a few related tasks. Reopen the asset and test deformation. | Opus high for scene construction |
 | Compose and render a Blender shot † | **Astra high** | Led a small render vote at xhigh. Check camera, lighting and motion in the render. | Fable high |
+| Judge motion, pacing or transitions † | **Neon high** or **Astra high** | Require timed video coverage dense enough for the action and real audio when relevant. With samples alone, leave the overall flow verdict to someone watching at normal speed. | Defer the judgment if coverage is inadequate |
 | Locate events in footage † | **Neon high** or **Astra high** | Both scored poorly on event extraction. Require track access and verify timestamps. | Any model with access to all required tracks |
 | Plan story beats and rhythm † | **Fable high** | Matt Shumer preferred its cuts. Compare a short sequence. | Astra high |
-| Edit a short film in an app | **Astra high** | Astra max outscored Neon in editing apps. Inspect the export with sound. | Fable high |
+| Edit a short film in an app | **Astra high** | Astra max outscored Neon in editing apps. Inspect the export with sound. | Fable high with separate sound review |
 | Tighten a recorded interview † | **Neon high** | Neon xhigh beat Astra max on interview cuts. Neon also helped judge. Check meaning across splices. | Astra high |
-| Match someone’s voice † | **Opus medium** | Compare a paragraph with the author’s sample before scaling up. | Astra high, Neon medium |
+| Match an author’s writing voice † | **Opus medium** | Compare a paragraph with the author’s sample before scaling up. | Astra high, Neon medium |
 | Open-ended creative prose | **Carbon high** | Led Arena’s reader vote. Its rank range overlaps Astra max’s. | Astra max, Fable max |
 | Short fiction with strict constraints | **Astra high** | Led Mazur’s matched briefs with model judges. Check the voice with a reader. | Fable high, Opus high |
 | Technical writing with tight constraints † | **Astra medium** | Try Astra for iterative edits with explicit constraints. Check terms and omissions. | Opus medium, Neon medium |

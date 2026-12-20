@@ -54,7 +54,7 @@ Codex uses Astra 6.3 and Sol 6.2. Claude uses Fable 5.2 and Opus, Sonnet and Hai
 
 ### Design, media and writing
 
-**Check [media inputs](models.md#media-inputs) before choosing.** The listed Gemini models accept video and audio. Astra accepts audio and uses a video tool. Sol and Claude can use extracted stills, transcripts or measurements. Verify what the active worker actually receives. Isolated stills and transcripts cannot establish natural flow, delivery or sync. If the required input is missing, narrow the verdict or use another authorized route. For mixed briefs, [choose by stage](models.md#creative-decisions).
+**Check [media inputs](models.md#media-inputs) before choosing.** The listed Gemini models accept video and audio. Astra accepts audio directly. Its native video reader lets it see sampled frames and hear the soundtrack. Sol and Claude can use extracted stills, transcripts or measurements. Verify what the active worker actually receives. Isolated stills and transcripts cannot establish natural flow, delivery or sync. If the required input is missing, narrow the verdict or use another authorized route. For mixed briefs, [choose by stage](models.md#creative-decisions).
 
 | Work | Start with | Why it fits | Alternatives |
 |---|---|---|---|

@@ -4,23 +4,26 @@ Run from the skill directory. No network calls during selection. The snapshot da
 
 ```sh
 python3 scripts/bench.py aa Astra Sol --pareto minutes
-python3 scripts/bench.py aa --pareto usd
 python3 scripts/bench.py frontier Neon Opus Fable --effort high --effort xhigh
-python3 scripts/bench.py cursor --pareto usd
+python3 scripts/bench.py cursor Helium Hydrogen
 python3 scripts/bench.py aa --metric tools --effort high
 ```
 
-Pareto filtering keeps a setting if no other included setting is at least as good on both axes and strictly better on one. Exact ties survive. It uses the displayed scores, which can be rounded. Small differences may be noise. Compare within the relevant suite and shortlist. An omitted setting is unmeasured here, never a zero.
+For metered plans, compare task quality and time through verification. Check each pool against its own reset window. To estimate how many jobs fit, use [controlled local runs](../evals/replay.md#learn-from-local-results) on the same plan and harness. FrontierCode and CursorBench report scores here without comparable task times.
+
+For API budgets, add `--usd` to show cost per task or `--pareto usd` to filter by it. Pareto filtering keeps a setting if no other included setting is at least as good on both axes and strictly better on one. Exact ties survive. It uses the displayed scores, which can be rounded. Small differences may be noise. Choose the suite and shortlist first. A lower price per token can still cost more per completed task. An omitted setting is unmeasured here, never a zero.
 
 | Snapshot | Interpretation |
 |---|---|
-| [aa.csv](aa.csv) | [Artificial Analysis v5.0.2](https://artificialanalysis.ai/methodology/intelligence-benchmarking) broad index in points. USD is weighted estimated API cost per task. [Minutes](https://artificialanalysis.ai/providers/openai) are estimated from output volume and end-to-end speed. Neither predicts a particular T3 job. Claude entries use AA's default fallback conditions. |
+| [aa.csv](aa.csv) | [Artificial Analysis v5.1](https://artificialanalysis.ai/methodology/intelligence-benchmarking) broad index in points. USD is weighted estimated API cost per task. [Minutes](https://artificialanalysis.ai/providers/openai) are estimated from output volume and end-to-end speed. Neither predicts a particular T3 job. Claude entries use AA's default fallback conditions. |
 | [frontier.csv](frontier.csv) | [Cognition FrontierCode 2.0](https://cognition.com/frontiercode), 132 repository tasks. Weighted rubric score in percent with blocking failures scored zero, mean rollout USD. Uses each provider's harness. |
 | [cursor.csv](cursor.csv) | [CursorBench 4.1](https://cursor.com/evals), score percent and cost per task inside Cursor. Useful for ambiguous coding requests. A worker in another harness can behave differently. |
 
-AA subtests via `--metric` report percentages only. `terminal` is Terminal-Bench 4.1, `repo` FrontierCode-AA 2.0, `tools` AutomationBench-AA, `science` Terminal-Bench-Science 0.1, `physics` CritPt v2 hard, `pdf` GDP.pdf and `hle` HLE-Diamond. Aggregate cost and speed are unavailable for individual subtests. Keep native FrontierCode and FrontierCode-AA separate.
+[AA changed the index in v5.1](https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1). The 20 December 2026 snapshot starts a new baseline. Compare scores, costs and times within one version. Settings with only subtests appear in those lookups and stay off the composite frontiers.
 
-AA release tables supply the exact rows for [Astra and Sol](https://artificialanalysis.ai/models/comparisons/gpt-6-3-astra-vs-gpt-6-2-sol), [Opus and Neon](https://artificialanalysis.ai/models/comparisons/claude-opus-5-5-vs-gemini-4-neon), [Fable and Sonnet](https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-claude-sonnet-5-5), [Hydrogen and Haiku](https://artificialanalysis.ai/models/comparisons/gemini-4-hydrogen-vs-claude-haiku-5-5) and [Carbon](https://artificialanalysis.ai/models/comparisons/gemini-4-carbon-vs-gemini-4-neon).
+AA subtests via `--metric` report percentages only. `terminal` is Terminal-Bench 4.1, `repo` FrontierCode-AA 2.0, `tools` AutomationBench-AA 1.5, `science` Terminal-Bench-Science 0.1, `physics` FrontierPhysics, `pdf` GDP.pdf 1.1 and `hle` HLE-Diamond. Aggregate cost and speed are unavailable for individual subtests. Keep native FrontierCode and FrontierCode-AA separate.
+
+AA release tables supply the exact rows for [Astra and Sol](https://artificialanalysis.ai/models/comparisons/gpt-6-3-astra-vs-gpt-6-2-sol), [Opus and Neon](https://artificialanalysis.ai/models/comparisons/claude-opus-5-5-vs-gemini-4-neon), [Fable and Sonnet](https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-claude-sonnet-5-5), [Hydrogen and Haiku](https://artificialanalysis.ai/models/comparisons/gemini-4-hydrogen-vs-claude-haiku-5-5), [Helium](https://artificialanalysis.ai/models/comparisons/gemini-helium-vs-gpt-6-3-astra) and [Carbon](https://artificialanalysis.ai/models/comparisons/gemini-4-carbon-vs-gemini-4-neon).
 
 ## Automatic updates
 

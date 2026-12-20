@@ -77,9 +77,7 @@ def new_aa(model):
     except subprocess.CalledProcessError:
         # A new release may not yet have a comparison. Never drop a previous point.
         return []
-    if "Intelligence Index v5.0.2" not in page:
-        return []
-    return list(refresh.artificial(page, [model]))
+    return list(refresh.artificial(page, [model], optional=True))
 
 
 def collect(models):
@@ -111,7 +109,7 @@ def validate(suite, old, rows, allowed):
                 continue
             before, after = float(entry[metric]), rows[key][metric]
             if after is None:
-                raise ValueError(f"{suite}: lost a measurement")
+                raise ValueError(f"{suite}: lost {metric} for {key}")
             if metric in ("usd", "minutes"):
                 outlier = before > 0 and not 0.4 <= after / before <= 2.5
             else:
@@ -125,8 +123,10 @@ def validate(suite, old, rows, allowed):
     result = []
     for model, effort in sorted(rows, key=lambda p: (p[0], refresh.MODES.index(p[1]))):
         values = rows[model, effort]
-        if model not in allowed or list(values) != columns or values["usd"] <= 0:
-            raise ValueError("Unexpected model or invalid measurement")
+        if model not in allowed or list(values) != columns:
+            raise ValueError("Unexpected model or columns")
+        if not refresh.subtests_only(values) and (values["usd"] is None or values["usd"] <= 0):
+            raise ValueError("Invalid cost per task")
         if suite == "aa" and values["minutes"] is not None and values["minutes"] <= 0:
             raise ValueError("Invalid time per task")
         result.append([model, effort, *values.values()])
@@ -137,16 +137,30 @@ def frontiers(suites, today):
     """Render the same Pareto sets as bench.py without ingesting any web prose."""
     lines = ["# Model and effort comparisons", "",
              f"Collected {today.isoformat()} · [Sources, units and caveats](guide.md)", "",
-             "Each row trades higher scores for more time or money. Exact ties survive. "
-             "Small differences can be noise. Costs are API estimates, not plan deductions."]
-    for key, axis in (("aa", "minutes"), ("aa", "usd"), ("frontier", "usd"), ("cursor", "usd")):
+             "Compare scores within a suite. For subscriptions, check the remaining allowance "
+             "and time to reset in your client. These benchmarks cannot measure plan usage."]
+
+    def add_frontier(key, axis):
         unit = "estimated minutes" if axis == "minutes" else "USD"
-        lines += ["", f"## {bench.SUITES[key]} by {unit}", "",
-                  f"| Model | Effort | Score | {unit} per task |", "|---|---|---:|---:|"]
+        lines.extend(["", f"## {bench.SUITES[key]} by {unit}", "",
+                      f"| Model | Effort | Score | {unit} per task |", "|---|---|---:|---:|"])
         points = [dict(model=name, effort=effort, **values)
                   for (name, effort), values in sorted(suites[key].items())]
         for r in bench.pareto(points, axis):
             lines.append(f"| {r['model']} | {r['effort']} | {r['score']:g} | {r[axis]:g} |")
+    add_frontier("aa", "minutes")
+    for key in ("frontier", "cursor"):
+        rows = suites[key]
+        efforts = [e for e in refresh.MODES if any(e == effort for _, effort in rows)]
+        lines.extend(["", f"## {bench.SUITES[key]} by effort", "",
+                      "| Model | " + " | ".join(efforts) + " |", "|---|" + "---:|" * len(efforts)])
+        for model in sorted({name for name, _ in rows}):
+            scores = [f"{rows[model, e]['score']:g}" if (model, e) in rows else "—" for e in efforts]
+            lines.append(f"| {model} | " + " | ".join(scores) + " |")
+    lines.extend(["", "<details>", "<summary>API cost frontiers</summary>", ""])
+    for key in SUITES:
+        add_frontier(key, "usd")
+    lines.extend(["", "</details>"])
     return "\n".join(lines) + "\n"
 
 

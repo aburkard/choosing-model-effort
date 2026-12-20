@@ -15,6 +15,7 @@ PAIRS = [
     ("claude-opus-5-5-vs-gemini-4-neon", "Claude Opus 5.5", "Gemini 4 Neon"),
     ("claude-fable-5-2-vs-claude-sonnet-5-5", "Claude Fable 5.2", "Claude Sonnet 5.5"),
     ("gemini-4-hydrogen-vs-claude-haiku-5-5", "Gemini 4 Hydrogen", "Claude Haiku 5.5"),
+    ("gemini-helium-vs-gpt-6-3-astra", "Gemini Helium"),
     ("gemini-4-carbon-vs-gemini-4-neon", "Gemini 4 Carbon"),
 ]
 # During a rollout, a release can be missing from one or both coding boards.
@@ -32,19 +33,21 @@ def coverage():
 AA = "https://artificialanalysis.ai/models/comparisons/"
 FC = "https://cognition.com/frontiercode"
 CURSOR = "https://cursor.com/evals"
+AA_VERSION = "5.1"
 COLUMNS = {
     "score": "Intelligence Index", "usd": "Cost per TaskUSD", "minutes": "Time per TaskMinutes",
-    "terminal": "Terminal-Bench 4.1", "repo": "FrontierCode-AA 2.0", "tools": "AutomationBench-AA",
-    "science": "Terminal-Bench-Science 0.1", "physics": "CritPt v2 (Hard Subset)",
-    "pdf": "GDP.pdf", "hle": "HLE-Diamond",
+    "terminal": "Terminal-Bench 4.1", "repo": "FrontierCode-AA 2.0", "tools": "AutomationBench-AA v1.5",
+    "science": "Terminal-Bench-Science 0.1", "physics": "FrontierPhysics",
+    "pdf": "GDP.pdf v1.1", "hle": "HLE-Diamond",
 }
-MODES = ["low", "medium", "high", "xhigh", "max", "persistent"]
+MODES = ["minimal", "low", "medium", "high", "xhigh", "max", "persistent"]
 
 
 class Table(HTMLParser):
     def __init__(self, page):
         super().__init__()
         self.rows = []
+        self.aa_versions = set()
         self.cell = None
         self.feed(page)
 
@@ -55,6 +58,10 @@ class Table(HTMLParser):
             self.cell = []
 
     def handle_data(self, data):
+        # The page also embeds news about previous versions in scripts.
+        version = re.match(r"Artificial Analysis Intelligence Index v(\d+(?:\.\d+)+)(?=\s|$)", data.strip())
+        if version:
+            self.aa_versions.add(version[1])
         if self.cell is not None:
             self.cell.append(data)
 
@@ -64,18 +71,27 @@ class Table(HTMLParser):
             self.cell = None
 
 
-def artificial(page, selected):
-    if "Intelligence Index v5.0.2" not in page:
-        raise ValueError("Check AA methodology version")
-    header, *body = Table(page).rows
-    table = {r[0]: r for r in body if r}
+def artificial(page, selected, optional=False):
+    parsed = Table(page)
+    if optional and not parsed.aa_versions:
+        return
+    if parsed.aa_versions != {AA_VERSION}:
+        raise ValueError(f"Expected AA v{AA_VERSION}, found {sorted(parsed.aa_versions)}")
+    header, *body = parsed.rows
+    table = {}
+    for row in body:
+        if row and row[0] in COLUMNS.values():
+            if row[0] in table or len(row) != len(header):
+                raise ValueError(f"Duplicate or misaligned AA row: {row[0]}")
+            table[row[0]] = row
+    missing = set(COLUMNS.values()) - table.keys()
+    if missing:
+        raise ValueError(f"Missing AA v{AA_VERSION} rows: {sorted(missing)}")
     for i, label in enumerate(header[1:], 1):
         model, effort = label.rstrip(")").rsplit(" (", 1)
         if model in selected:
             values = {}
             for key, column in COLUMNS.items():
-                if len(table[column]) != len(header):
-                    raise ValueError(f"Misaligned AA column: {column}")
                 raw = table[column][i].strip("%$")
                 values[key] = None if raw in ("--", "—") else float(raw)
             yield model, effort, values
@@ -97,6 +113,14 @@ def cursor(page, selected):
     if "CursorBench 4.1" not in page:
         raise ValueError("Check CursorBench version")
     names = {m.removeprefix("Claude "): m for m in selected}
+    # CursorBench 4.1 shortened these three labels. Keep other versions distinct.
+    for family in ("Carbon", "Hydrogen", "Neon"):
+        model = f"Gemini 4 {family}"
+        if model in selected:
+            alias = f"Gemini {family}"
+            if any(m != model and m.startswith("Gemini ") and m.endswith(f" {family}") for m in selected):
+                raise ValueError(f"Ambiguous CursorBench label: {alias}")
+            names[alias] = model
     for row in Table(page).rows:
         if len(row) < 4 or not row[0].isdigit():
             continue
@@ -106,13 +130,21 @@ def cursor(page, selected):
                                                      usd=float(row[3].lstrip("$")))
 
 
+def subtests_only(values):
+    """AA may publish subtests before a composite score and cost are available."""
+    return (values.keys() == COLUMNS.keys()
+            and all(values[k] is None for k in ("score", "usd", "minutes"))
+            and any(x is not None for x in values.values()))
+
+
 def checked(rows, expected):
     result = {}
     for model, effort, values in rows:
         if effort not in MODES or (model, effort) in result:
             raise ValueError(f"Unexpected or duplicate effort: {model} {effort}")
+        partial = subtests_only(values)
         for key, x in values.items():
-            if x is None and key not in ("score", "usd"):
+            if x is None and (partial or key not in ("score", "usd")):
                 continue
             if x is None or not math.isfinite(x) or x < 0 or (key not in ("usd", "minutes") and x > 100):
                 raise ValueError(f"Invalid {key} for {model} {effort}")

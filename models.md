@@ -16,7 +16,7 @@ Observed worker IDs include `gpt-6.3-astra`, `gpt-6.2-sol`, `claude-fable-5-2`, 
 | Model | Use less when… | Spend more when… | Where to stop |
 |---|---|---|---|
 | Astra 6.3 | Low for a direct follow-up, medium for bounded implementation | High for integration, xhigh for a stubborn algorithm or tricky terminal work | Max for a specific hard target. AA terminal scores flatten after xhigh while CursorBench still improves. |
-| Sol 6.2 | Low for a simple transform, medium for tested repeated patches | High if more constraints interact | Compare with Astra medium before xhigh. Sol max can be cost-effective for code but slower on AA. |
+| Sol 6.2 | Low for a simple transform, medium for tested repeated patches | High if more constraints interact | Compare with Astra medium before xhigh. Sol max scores higher on native FrontierCode but takes longer on the AA index. |
 | Opus 5.5 | Medium for voice, fixes and rapid feedback | High for edge cases, xhigh for a subtle missed dependency | Try a focused check before max. Subjective writing benefits from a sample more reliably than extra reasoning. |
 | Fable 5.2 | Medium for constrained ideation | High for independent design, xhigh for a difficult architecture with a way to judge proposals | Max has mixed returns. Check both Fable and shared allowance. |
 | Sonnet 5.5 | Medium for precise, bounded specs | High for branching tool workflows | If it needs repeated supervision, compare Opus medium before raising effort again. |

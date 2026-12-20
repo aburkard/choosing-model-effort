@@ -50,8 +50,32 @@ class AutomationTests(unittest.TestCase):
         points = {("Faster", "medium"): dict(score=60, usd=2, minutes=1),
                   ("Cheaper", "high"): dict(score=60, usd=1, minutes=2)}
         page = m.frontiers({suite: points for suite in m.SUITES}, TODAY)
-        self.assertEqual(page.count("| Cheaper |"), 3)
-        self.assertEqual(page.count("| Faster |"), 1)
+        standard, api = page.split("<details>")
+        time, coding = standard.split("## FrontierCode")
+        self.assertIn("| Faster |", time)
+        self.assertNotIn("| Cheaper |", time)
+        self.assertEqual(coding.count("| Cheaper | — | 60 |"), 2)
+        self.assertEqual(coding.count("| Faster | 60 | — |"), 2)
+        self.assertEqual(api.count("| Cheaper |"), 3)
+        self.assertNotIn("| Faster |", api)
+
+    def test_preserve_subtests_without_inventing_totals(self):
+        values = dict.fromkeys(m.refresh.COLUMNS)
+        values["terminal"] = 60
+        rows = m.refresh.checked([("M", "persistent", values)], ["M"])
+        header = "model,effort," + ",".join(values) + "\n"
+        old = csv.DictReader(io.StringIO(header))
+        data = m.validate("aa", old, rows, ["M"])
+        self.assertIn("M,persistent,,,,60", data)
+        for axis in ("usd", "minutes"):
+            self.assertEqual(list(m.bench.pareto([values], axis)), [])
+        # Once a composite exists a partial row must never replace it.
+        old = csv.DictReader(io.StringIO(data.replace(",,,,60", ",54,1,3,60")))
+        with self.assertRaisesRegex(ValueError, "lost score"):
+            m.validate("aa", old, rows, ["M"])
+        for invalid in (dict.fromkeys(values), dict(values, usd=2), dict(values, score=45)):
+            with self.assertRaises(ValueError):
+                m.refresh.checked([("M", "persistent", invalid)], ["M"])
 
     def test_daily_noop_weekly_refresh_and_no_partial_writes(self):
         source = catalog()

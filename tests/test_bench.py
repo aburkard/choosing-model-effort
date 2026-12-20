@@ -22,12 +22,21 @@ class BenchmarkTests(unittest.TestCase):
                 [(4, 1), (5, 1), (5, 1), (5, 2), (8, 3), (1, None)]]
         self.assertEqual(list(bench.pareto(rows, "usd")), [rows[1], rows[2], rows[4]])
 
+    def test_api_cost_is_opt_in(self):
+        for suite in bench.SUITES:
+            self.assertNotIn("$", self.run_query(suite))
+            self.assertIn("$", self.run_query(suite, "--usd"))
+            self.assertIn("$", self.run_query(suite, "--pareto", "usd"))
+        self.assertNotIn("$", self.run_query("aa", "--pareto", "minutes"))
+        with self.assertRaises(SystemExit), redirect_stderr(io.StringIO()):
+            self.run_query("aa", "--metric", "tools", "--usd")
+
     def test_no_price_or_time_on_subtests(self):
         result = self.run_query("aa", "Neon", "--metric", "tools", "--effort", "high")
         self.assertIn("Neon", result)
         self.assertNotIn("xhigh", result)
         self.assertNotIn("$", result)
-        self.assertNotIn("min/task", result)
+        self.assertNotIn("minutes/task", result)
 
     def test_reject_mismatched_metrics_and_unknown_models(self):
         for args in (("cursor", "--pareto", "minutes"), ("frontier", "--metric", "terminal"),
@@ -64,6 +73,41 @@ class BenchmarkTests(unittest.TestCase):
             self.assertIn("New model", candidates["frontier"])
             self.assertNotIn("New model", candidates["aa"])
             self.assertNotIn("New model", candidates["cursor"])
+
+    def test_aa_live_version_and_labels(self):
+        rows = ["Intelligence Index", "Cost per TaskUSD", "Time per TaskMinutes",
+                "Terminal-Bench 4.1", "FrontierCode-AA 2.0", "AutomationBench-AA v1.5",
+                "Terminal-Bench-Science 0.1", "FrontierPhysics", "GDP.pdf v1.1", "HLE-Diamond"]
+        page = ("<script>Intelligence Index v5.0.2 → v5.1</script>"
+                "<p>Artificial Analysis Intelligence Index v5.1<!-- --> includes:</p>"
+                "<table><tr><th></th><th>Gemini Helium (minimal)</th></tr>" +
+                "".join(f"<tr><td>{label}</td><td>{i + 1}</td></tr>"
+                        for i, label in enumerate(rows)) + "</table>")
+        parsed = list(refresh.artificial(page, ["Gemini Helium"]))
+        plain = page.replace("<!-- -->", "")
+        self.assertEqual(list(refresh.artificial(plain, ["Gemini Helium"])), parsed)
+        self.assertEqual(parsed[0][:2], ("Gemini Helium", "minimal"))
+        self.assertEqual(parsed[0][2]["physics"], 8)
+        for old, new in (("Index v5.1", "Index v5.2"), ("FrontierPhysics", "CritPt v2 (Hard Subset)"),
+                         ("AutomationBench-AA v1.5", "AutomationBench-AA"),
+                         ("GDP.pdf v1.1", "GDP.pdf"), ("GDP.pdf v1.1", "FrontierPhysics"),
+                         ("<td>8</td>", "")):
+            with self.subTest(label=old), self.assertRaises(ValueError):
+                list(refresh.artificial(page.replace(old, new), ["Gemini Helium"]))
+        self.assertEqual(list(refresh.artificial("no comparison", ["M"], optional=True)), [])
+
+    def test_cursor_short_names_and_minimal_effort(self):
+        names = ["Gemini 4 Carbon", "Gemini 4 Hydrogen", "Gemini 4 Neon", "Gemini Helium"]
+        labels = ["Gemini Carbon High", "Gemini Hydrogen Medium", "Gemini Neon Extra High",
+                  "Gemini Helium Minimal", "Gemini 5 Neon High"]
+        page = "CursorBench 4.1<table>" + "".join(
+            f"<tr><td>1</td><td>{label}</td><td>55%</td><td>$1</td></tr>"
+            for label in labels) + "</table>"
+        rows = refresh.checked(refresh.cursor(page, names), names)
+        self.assertEqual(list(rows), list(zip(names, ["high", "medium", "xhigh", "minimal"])))
+
+        with self.assertRaisesRegex(ValueError, "Ambiguous CursorBench label"):
+            list(refresh.cursor(page, names + ["Gemini 5 Neon"]))
 
     def test_cursor_exact_version(self):
         page = """CursorBench 4.1<table>

@@ -24,7 +24,7 @@ Use the [short guide](SKILL.md) for a pick. Open [model notes](models.md) for ef
 
 ## What changes with effort
 
-- **Interactive speed.** [AA's Astra and Sol table](https://artificialanalysis.ai/models/comparisons/gpt-6-3-astra-vs-gpt-6-2-sol) puts Astra medium and Sol max at the same rounded index (57) and cost ($1.01), but estimates 2.3 versus 10.9 minutes per task. On native FrontierCode, Sol max instead scores 43.76% versus Astra medium's 35.30%. Optimize for the job.
+- **Interactive speed.** [AA's Astra and Sol table](https://artificialanalysis.ai/models/comparisons/gpt-6-3-astra-vs-gpt-6-2-sol) puts Astra medium and Sol max at 54 points each on v5.1 (20 December 2026). It estimates 3.0 minutes per task for Astra versus 11.4 for Sol. On native FrontierCode, Sol max instead scores 43.76% versus Astra medium's 35.30%. Optimize for the job.
 - **Extra reasoning.** [Neon high to xhigh](https://cursor.com/evals) rises from 63.7 to 65.4% in Cursor, but drops from 46.24 to 44.83% on [native FrontierCode](https://cognition.com/frontiercode). Fable xhigh to max similarly rises in Cursor and declines on FrontierCode. Both cost more in each suite. For Astra 6.3, Cursor now reports 56.5/62.1/64.4/67.7% from medium through max. Do not mix in 6.2 scores.
 - **Measurement.** The [Astra launch](https://openai.com/index/introducing-gpt-6-3-astra/) and AA have different settings and snapshots. A [single-user subscription comparison](https://www.reddit.com/r/codex/comments/1yj0nph/i_tested_astra_63_vs_sol_62_at_medium_thinking/) illustrates why token count alone cannot estimate allowance. Small percentage changes are noisy.
 
@@ -87,7 +87,7 @@ Scores are a moving snapshot. Effort on preference boards is often unspecified. 
 
 ## Gemini Helium
 
-[Google began rolling out Helium on 18 December 2026](https://antigravity.google/blog/gemini-helium-in-google-antigravity/) with low, medium, high and xhigh in Antigravity. The [Gemini API](https://aistudio.google.com/docs/changelog#12-18-2026) calls it `gemini-helium`, defaults to high and also offers minimal. The 13 December snapshot predates Helium.
+[Google began rolling out Helium on 18 December 2026](https://antigravity.google/blog/gemini-helium-in-google-antigravity/) with low, medium, high and xhigh in Antigravity. The [Gemini API](https://aistudio.google.com/docs/changelog#12-18-2026) calls it `gemini-helium`, defaults to high and also offers minimal. The [20 December snapshot](benchmarks/guide.md) includes all five API efforts on AA and CursorBench, and low through xhigh on FrontierCode.
 
 On the [Artificial Analysis Coding Agent Index v2.1](https://artificialanalysis.ai/agents/coding-agents/comparisons/antigravity-cli-vs-codex) in Antigravity CLI, checked 20 December 2026, Helium scored 34 at medium and 47 at high. High took 13.8 minutes per task. Helium xhigh matched Hydrogen high at 50 in 15.7 versus 19.8 minutes. Try Helium on a bounded patch with tests and compare time through review. API costs cannot predict plan usage.
 

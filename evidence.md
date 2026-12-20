@@ -1,4 +1,6 @@
-# How to weigh the evidence · 13 December 2026
+# How to weigh the evidence
+
+Baseline reviewed 13 December 2026. Later updates are dated below.
 
 Use the [short guide](SKILL.md) for a pick. Open [model notes](models.md) for effort and harness differences or [benchmark lookup](benchmarks/guide.md) for scores, cost, time and Pareto comparisons. Recommendations are for subscription-backed work.
 
@@ -83,6 +85,14 @@ Scores are a moving snapshot. Effort on preference boards is often unspecified. 
 - [Lech Mazur’s matched story comparison](https://github.com/lechmazur/writing) placed Astra high first, with overlapping intervals for the previous Astra. Model judges graded constrained fiction. For personal voice, supply a sample and compare a paragraph before scaling. Claude's lightweight CLI is also a practical choice when minimal coding context matters.
 - [CodeRabbit’s medium-effort replay](https://www.coderabbit.ai/blog/gpt-6-3-astra-code-review) recovered 65.2% and 72.5% on two passes of the same 69 known issues. One pass can miss a defect. The 31.5% precision figure measures matches to labeled issues, not the proportion of true claims. An alternate reviewer is worth trying for consequential risks. Verify assumptions against the actual diff.
 
+## Gemini Helium
+
+[Google began rolling out Helium on 18 December 2026](https://antigravity.google/blog/gemini-helium-in-google-antigravity/) with low, medium, high and xhigh in Antigravity. The [Gemini API](https://aistudio.google.com/docs/changelog#12-18-2026) calls it `gemini-helium`, defaults to high and also offers minimal. The 13 December snapshot predates Helium.
+
+On the [Artificial Analysis Coding Agent Index v2.1](https://artificialanalysis.ai/agents/coding-agents/comparisons/antigravity-cli-vs-codex) in Antigravity CLI, checked 20 December 2026, Helium scored 34 at medium and 47 at high. High took 13.8 minutes per task. Helium xhigh matched Hydrogen high at 50 in 15.7 versus 19.8 minutes. Try Helium on a bounded patch with tests and compare time through review. API costs cannot predict plan usage.
+
+[One builder](https://www.reddit.com/r/google_antigravity/comments/1ypfqip/gemini_helium_is_ridiculously_fast_without_drop/) preferred Helium’s portfolio design to Hydrogen’s but found a watch color that hid the dial. [Another tester](https://www.reddit.com/r/GeminiAI/comments/1you808/early_handson_with_gemini_helium_dec_18_low_quota/) found Helium slightly slower than Hydrogen in a short Antigravity trial. Check interactive states and timing in your own client before switching.
+
 ## Recheck after a release
 
-Follow the [refresh process](benchmarks/guide.md#refresh-after-a-release) and [local replay](evals/replay.md). A measured advantage on one task is a reason to try a new setting there. Promote it to the short guide when it changes a recurring decision. Leave superseded results in Git.
+Follow the [refresh process](benchmarks/guide.md#automatic-updates) and [local replay](evals/replay.md). A measured advantage on one task is a reason to try a new setting there. Promote it to the short guide when it changes a recurring decision. Leave superseded results in Git.

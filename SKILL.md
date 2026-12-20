@@ -11,7 +11,7 @@ Honor requested settings. If unavailable, report that and wait for a new choice.
 
 Match the hardest part to verify. Prefer a specific task over a generic workflow. Start with **bold** or use a capable alternative. A † marks a judgment call with limited direct evidence. Efforts are recommendations even when the benchmark used a different setting.
 
-Codex uses Astra 6.3 and Sol 6.2. Claude uses Fable 5.2 and Opus, Sonnet and Haiku 5.5. For Gemini use version 4. Confirm availability in your own client.
+Codex uses Astra 6.3 and Sol 6.2. Claude uses Fable 5.2 and Opus, Sonnet and Haiku 5.5. The table uses Gemini 4. [Gemini Helium](evidence.md#gemini-helium) high is provisional for quick edits with tests. Confirm availability in your own client.
 
 | Work | Codex | Claude | Gemini |
 |---|---|---|---|

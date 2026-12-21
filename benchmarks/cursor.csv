@@ -14,11 +14,21 @@ Claude Opus 5.5,medium,50.0,2.85
 Claude Opus 5.5,high,54.5,3.87
 Claude Opus 5.5,xhigh,56.7,6.54
 Claude Opus 5.5,max,58.1,11.88
+Claude Opus 5.6,low,58.9,2.27
+Claude Opus 5.6,medium,58.6,2.56
+Claude Opus 5.6,high,61.0,3.25
+Claude Opus 5.6,xhigh,60.9,4.62
+Claude Opus 5.6,max,63.9,15.62
 Claude Sonnet 5.5,low,31.8,0.44
 Claude Sonnet 5.5,medium,34.3,0.63
 Claude Sonnet 5.5,high,43.8,1.41
 Claude Sonnet 5.5,xhigh,49.9,3.13
 Claude Sonnet 5.5,max,54.4,8.63
+Claude Sonnet 5.6,low,48.5,0.72
+Claude Sonnet 5.6,medium,51.1,0.92
+Claude Sonnet 5.6,high,53.7,1.57
+Claude Sonnet 5.6,xhigh,57.0,2.57
+Claude Sonnet 5.6,max,58.9,6.24
 GPT-6.2 Sol,low,38.4,0.36
 GPT-6.2 Sol,medium,50.5,0.79
 GPT-6.2 Sol,high,53.0,1.06

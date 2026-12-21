@@ -12,16 +12,16 @@ from pathlib import Path
 # Exact published labels. Paired releases give all effort variants in one table.
 PAIRS = [
     ("gpt-6-3-astra-vs-gpt-6-2-sol", "GPT-6.3 Astra", "GPT-6.2 Sol"),
-    ("claude-opus-5-5-vs-gemini-4-neon", "Claude Opus 5.5", "Gemini 4 Neon"),
-    ("claude-fable-5-2-vs-claude-sonnet-5-5", "Claude Fable 5.2", "Claude Sonnet 5.5"),
+    ("claude-opus-5-6-vs-claude-sonnet-5-6", "Claude Opus 5.6", "Claude Sonnet 5.6"),
+    ("claude-fable-5-2-vs-gpt-6-3-astra", "Claude Fable 5.2"),
     ("gemini-4-hydrogen-vs-claude-haiku-5-5", "Gemini 4 Hydrogen", "Claude Haiku 5.5"),
     ("gemini-helium-vs-gpt-6-3-astra", "Gemini Helium"),
-    ("gemini-4-carbon-vs-gemini-4-neon", "Gemini 4 Carbon"),
+    ("gemini-4-carbon-vs-gemini-4-neon", "Gemini 4 Carbon", "Gemini 4 Neon"),
 ]
 # During a rollout, a release can be missing from one or both coding boards.
 # Exclusions must be explicit so disappearing rows trigger a review.
 EXCLUDE = {"frontier": set(), "cursor": set()}
-CODING_ONLY = []  # Exact model names not yet published by AA.
+CODING_ONLY = ["Claude Opus 5.5", "Claude Sonnet 5.5"]  # Previous AA comparisons returned 404 on 2026-12-21.
 
 
 def coverage():

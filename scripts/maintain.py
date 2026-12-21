@@ -18,7 +18,7 @@ DATA = Path(__file__).resolve().parents[1] / "benchmarks"
 CATALOG = "https://models.dev/api.json"
 FIELDS = ("provider", "id", "model", "release", "efforts", "input_usd_per_m", "output_usd_per_m")
 PREFIX = {"openai": "gpt-", "anthropic": "claude-", "google": "gemini-"}
-BASE = refresh.coverage()["aa"]
+BASE = refresh.coverage()["aa"] + refresh.CODING_ONLY
 SUITES = ("aa", "frontier", "cursor")
 
 
@@ -155,6 +155,11 @@ def frontiers(suites, today):
                 row += f" {r['minutes']:g} |" if r["minutes"] is not None else " — |"
             lines.append(row)
 
+    untimed = sorted({model for (model, _), values in suites["aa"].items()
+                      if values["score"] is not None and values["minutes"] is None})
+    if untimed:
+        lines.extend(["", "Settings without estimated times are excluded from the time comparison. "
+                      "Missing times affect " + ", ".join(untimed) + "."])
     add_frontier("aa", "minutes")
     add_frontier("aa", "usd")
     for key in ("frontier", "cursor"):

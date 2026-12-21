@@ -55,8 +55,13 @@ def main():
             parser.error("no data for " + name)
     if opts.effort:
         data = [r for r in data if r["effort"] in opts.effort]
+    untimed = []
+    if opts.pareto == "minutes":
+        untimed = sorted({r["model"] for r in data if r["minutes"] is None})
     if opts.pareto:
         data = list(pareto(data, opts.pareto))
+    if untimed and not data:
+        parser.error("no estimated task times for " + ", ".join(untimed))
     if not data:
         parser.error("no matching points")
     title = "AA " + TASKS[opts.metric] + " %" if opts.metric else SUITES[opts.suite]
@@ -65,10 +70,14 @@ def main():
     if show_price:
         print("API USD/task · subscription usage unknown")
     if not opts.metric and opts.suite == "aa":
-        print("Estimated minutes/task")
+        print("Estimated minutes/task · — unavailable")
+        if untimed:
+            print("Skipped settings without times for " + ", ".join(untimed))
     for r in data:
         price = f"  ${r['usd']:g}" if show_price else ""
-        time = "" if opts.metric or r["minutes"] is None else f"  {r['minutes']:g}m"
+        time = ""
+        if not opts.metric and opts.suite == "aa":
+            time = "  —" if r["minutes"] is None else f"  {r['minutes']:g}m"
         print(f"{r['model']:<19} {r['effort']:<10} {r['score']:6g}{price}{time}")
 
 

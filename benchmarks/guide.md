@@ -7,6 +7,7 @@ python3 scripts/bench.py aa Astra Sol --pareto usd
 python3 scripts/bench.py aa Astra Sol --pareto minutes
 python3 scripts/bench.py frontier Neon Opus Fable --effort high --effort xhigh
 python3 scripts/bench.py cursor Helium Hydrogen
+python3 scripts/bench.py frontier "Opus 5.6" "Sonnet 5.6" --pareto usd
 python3 scripts/bench.py aa --metric tools --effort high
 ```
 
@@ -24,7 +25,9 @@ Compare quality against cost per task with `--pareto usd` and against estimated 
 
 AA subtests via `--metric` report percentages only. `terminal` is Terminal-Bench 4.1, `repo` FrontierCode-AA 2.0, `tools` AutomationBench-AA 1.5, `science` Terminal-Bench-Science 0.1, `physics` FrontierPhysics, `pdf` GDP.pdf 1.1 and `hle` HLE-Diamond. Aggregate cost and speed are unavailable for individual subtests. Keep native FrontierCode and FrontierCode-AA separate.
 
-AA release tables supply the exact rows for [Astra and Sol](https://artificialanalysis.ai/models/comparisons/gpt-6-3-astra-vs-gpt-6-2-sol), [Opus and Neon](https://artificialanalysis.ai/models/comparisons/claude-opus-5-5-vs-gemini-4-neon), [Fable and Sonnet](https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-claude-sonnet-5-5), [Hydrogen and Haiku](https://artificialanalysis.ai/models/comparisons/gemini-4-hydrogen-vs-claude-haiku-5-5), [Helium](https://artificialanalysis.ai/models/comparisons/gemini-helium-vs-gpt-6-3-astra) and [Carbon](https://artificialanalysis.ai/models/comparisons/gemini-4-carbon-vs-gemini-4-neon).
+AA release tables supply the exact rows for [Astra and Sol](https://artificialanalysis.ai/models/comparisons/gpt-6-3-astra-vs-gpt-6-2-sol), [Opus and Sonnet 5.6](https://artificialanalysis.ai/models/comparisons/claude-opus-5-6-vs-claude-sonnet-5-6), [Fable](https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-gpt-6-3-astra), [Hydrogen and Haiku](https://artificialanalysis.ai/models/comparisons/gemini-4-hydrogen-vs-claude-haiku-5-5), [Helium](https://artificialanalysis.ai/models/comparisons/gemini-helium-vs-gpt-6-3-astra) and [Carbon and Neon](https://artificialanalysis.ai/models/comparisons/gemini-4-carbon-vs-gemini-4-neon).
+
+On 21 December the previous AA comparisons for Opus and Sonnet 5.5 returned 404. Their [20 December AA rows](aa-2026-12-20-claude-5.5.csv) are archived outside live comparisons. Both remain on the coding boards. Use versioned filters for side-by-side comparisons. AA did not yet report 5.6 task times, so the time frontier cannot rank those models. See [fallback conditions](../evidence.md#claude-56) before interpreting scores.
 
 ## Automatic updates
 

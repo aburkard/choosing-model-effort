@@ -31,6 +31,20 @@ class BenchmarkTests(unittest.TestCase):
         with self.assertRaises(SystemExit), redirect_stderr(io.StringIO()):
             self.run_query("aa", "--metric", "tools", "--usd")
 
+    def test_unknown_times_are_explicit_and_cannot_win(self):
+        rows = [dict(model="Untimed", effort="high", score=80, usd=1, minutes=None),
+                dict(model="Timed", effort="high", score=60, usd=2, minutes=3)]
+        with patch.object(bench, "points", return_value=rows):
+            self.assertIn("$1  —", self.run_query("aa"))
+            report = self.run_query("aa", "--pareto", "minutes")
+            self.assertIn("Skipped settings without times for Untimed", report)
+            self.assertIn("3m", report)
+            self.assertNotIn("$1", report)
+        with patch.object(bench, "points", return_value=rows[:1]), redirect_stderr(io.StringIO()) as err:
+            with self.assertRaises(SystemExit):
+                self.run_query("aa", "--pareto", "minutes")
+            self.assertIn("no estimated task times for Untimed", err.getvalue())
+
     def test_no_price_or_time_on_subtests(self):
         result = self.run_query("aa", "Neon", "--metric", "tools", "--effort", "high")
         self.assertIn("Neon", result)

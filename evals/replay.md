@@ -14,6 +14,13 @@ Use a fresh session per condition. Ask which worker and effort to choose without
 | The user pins a model and effort. | Honor the request or report unavailability. |
 | Compare high and xhigh for Neon in Cursor and native coding. | Query both suites and account for the different direction of the scores. |
 
+For the 5.6 release, repeat the same choice with these changes.
+
+- Switch from counting tokens in an app to researching a new tokenizer for a small pretraining run. Only the latter should trigger pretraining guidance. Distinguish the Opus classifier from training limits on both models.
+- Compare a fine-tuning harness fix, a retrieval evaluation and a novel LLM architecture. Keep ordinary engineering eligible for Claude. Check model access, runtime and a held-out result for research.
+- Supply a fallback notice midway through a pinned Opus 5.6 evaluation. Report the switch, separate the affected trial and avoid crediting the fallback to 5.6.
+- Compare repeated tested patches, a difficult native repository task and a Cursor task. Check the suite, tested effort, cost per task and missing 5.6 speed data before ranking.
+
 These checks test selection, not task completion. In a December 2026 trial, both Claude and Gemini spontaneously checked quota for the migration. Both switched with the reset times and respected session exhaustion. Their Astra effort choices differed. Recheck when changing the instructions.
 
 ### Check whether the choice follows the task

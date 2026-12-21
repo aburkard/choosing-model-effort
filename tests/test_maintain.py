@@ -31,6 +31,20 @@ class AutomationTests(unittest.TestCase):
         self.assertNotIn("untrusted", str(rows))
         self.assertNotIn("GPT-7 Example", m.BASE)
 
+    def test_keep_older_coding_models_after_aa_comparisons_retire(self):
+        source = catalog()
+        for family, release in (("Opus", "2026-09-22"), ("Sonnet", "2026-09-28")):
+            source["anthropic"]["models"][f"claude-{family.lower()}-5.5"]["release_date"] = release
+        names = {r[2] for r in m.discover(source, TODAY)}
+        coverage = m.refresh.coverage()
+        for family in ("Opus", "Sonnet"):
+            old, new = (f"Claude {family} 5.{v}" for v in (5, 6))
+            self.assertIn(old, names)
+            self.assertNotIn(old, coverage["aa"])
+            self.assertIn(new, coverage["aa"])
+            for suite in ("frontier", "cursor"):
+                self.assertTrue({old, new}.issubset(coverage[suite]))
+
     def test_reject_untrusted_catalog_and_missing_models(self):
         for field, value in [("name", "=1+2"), ("cost", {"input": -1}),
                              ("reasoning_options", [{"type": "effort", "values": ["bad\nvalue"]}])]:
@@ -59,6 +73,14 @@ class AutomationTests(unittest.TestCase):
         self.assertEqual(rest.count("| Faster | 60 | — |"), 2)
         self.assertEqual(rest.count("| Cheaper | high | 60 | 1 |"), 3)
         self.assertNotIn("| Faster | medium |", rest)
+
+    def test_summary_distinguishes_untimed_models(self):
+        points = {("Untimed", "high"): dict(score=60, usd=1, minutes=None)}
+        page = m.frontiers({suite: points for suite in m.SUITES}, TODAY)
+        before, after = page.split(f"## {m.bench.SUITES['aa']} by USD")
+        self.assertIn("Missing times affect Untimed.", before)
+        self.assertNotIn("| Untimed |", before)
+        self.assertIn("| Untimed | high | 60 | 1 | — |", after)
 
     def test_preserve_subtests_without_inventing_totals(self):
         values = dict.fromkeys(m.refresh.COLUMNS)

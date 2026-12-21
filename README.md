@@ -1,6 +1,6 @@
 # choosing-model-effort
 
-A short task-to-model reference for Codex, Claude Code and Gemini. Works as plain Markdown or an agent skill. No T3 account, API key, background service or installation scripts required. The [skill](SKILL.md) explains which model fits the task, how much reasoning to use and when to switch. [Evidence](evidence.md) holds measured tradeoffs, competing results and sources. Reviewed 20 December 2026.
+A short task-to-model reference for Codex, Claude Code and Gemini. Works as plain Markdown or an agent skill. No T3 account, API key, background service or installation scripts required. The [skill](SKILL.md) explains which model fits the task, how much reasoning to use and when to switch. [Evidence](evidence.md) holds measured tradeoffs, competing results and sources. Reviewed 21 December 2026, including [Claude 5.6 and LLM research safeguards](evidence.md#claude-56).
 
 ## Use
 
